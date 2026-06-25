@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSSoC 25 Mentor | Shashwat Ranjan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body class="bg-gradient-to-br from-primary via-secondary to-accent text-white font-poppins overflow-x-hidden">
+    <!-- Fixed animated background -->
+    <div class="fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent"></div>
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-accent to-accentlight blur-3xl animate-float"></div>
+        <div class="absolute top-3/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-accentlight to-accent blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-gradient-to-r from-accent to-secondary blur-2xl animate-pulse-slow"></div>
+      </div>
+    </div>
+
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main class="min-h-screen pt-20 pb-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            
+            <!-- Back Button -->
+            <div class="mb-8">
+                <a href="../index.html" class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Portfolio
+                </a>
+            </div>
+
+            <!-- Header Section -->
+            <div class="text-center mb-12">
+                <div class="w-24 h-24 mx-auto mb-6 bg-green-600 rounded-full flex items-center justify-center">
+                    <i class="fab fa-github text-4xl text-white"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-accentlight via-accent to-accentlight animate-pulse-slow">
+                    GSSoC 25 Mentor
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Mentoring students in open source contributions and guiding project development
+                </p>
+            </div>
+
+            <!-- Blog Content -->
+            <div class="bg-[rgba(255,255,255,0.05)] backdrop-blur-lg rounded-xl p-8 border border-white/10 shadow-2xl">
+                
+                <!-- Achievement Overview -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">Mentorship Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Program</h3>
+                            <p class="text-gray-300">GirlScript Summer of Code 2025</p>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Role</h3>
+                            <p class="text-gray-300">Project Mentor</p>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Focus</h3>
+                            <p class="text-gray-300">Open Source Development</p>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Duration</h3>
+                            <p class="text-gray-300">3+ Months</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mentorship Images -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">Mentorship Images</h2>
+                    <div class="rounded-lg overflow-hidden">
+                        <img src="../publicimg/gssoc1.jpg" alt="GSSoC 25 Mentorship" class="w-full h-auto object-cover rounded-lg shadow-lg" />
+                    </div>
+                    <p class="text-sm text-gray-400 mt-3 text-center">GirlScript Summer of Code 2025 - Mentoring the next generation of open source contributors</p>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center pt-8 border-t border-accent/30">
+                    <a href="../index.html" class="inline-flex items-center px-6 py-3 bg-accent hover:bg-accent/80 rounded-lg transition-colors">
+                        <i class="fas fa-home mr-2"></i>
+                        Return to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    <script src="../components.js"></script>
+</body>
+</html>

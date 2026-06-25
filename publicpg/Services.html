@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Services | Shashwat Ranjan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Component loader script -->
+    <script src="/components.js" defer></script>
+    
+    <style>
+      .skill-card, .service-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .skill-card::before, .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(to right, rgb(170, 107, 228), rgb(146, 76, 209));
+      }
+      
+      .skill-card:hover, .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .sparkle-container {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .sparkle {
+        position: absolute;
+        background-color: white;
+        border-radius: 50%;
+        animation: sparkle-animation 1.5s linear infinite;
+        z-index: 1;
+        opacity: 0;
+      }
+      
+      @keyframes sparkle-animation {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+      
+      .services-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      
+      .project-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: auto;
+      }
+      .project-buttons a {
+        flex: 1;
+        padding: 10px 15px;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .view-project-link {
+        background-color: rgb(170, 107, 228);
+      }
+      .view-project-link:hover {
+        background-color: rgb(146, 76, 209);
+        transform: translateY(-2px);
+      }
+      
+      body {
+        background: linear-gradient(135deg, rgb(0, 0, 33) 0%, rgb(18, 18, 62) 100%);
+        color: white;
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+      
+      /* Animated Background */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          radial-gradient(circle at 20% 80%, rgba(170, 107, 228, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(146, 76, 209, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(170, 107, 228, 0.05) 0%, transparent 50%);
+        z-index: -1;
+        animation: float 8s ease-in-out infinite;
+      }
+      
+      /* Floating Elements */
+      .floating-element {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(170, 107, 228, 0.3), rgba(146, 76, 209, 0.3));
+        filter: blur(1px);
+        z-index: -1;
+      }
+      
+      .floating-element:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 10%;
+        animation: float 6s ease-in-out infinite;
+      }
+      
+      .floating-element:nth-child(2) {
+        width: 60px;
+        height: 60px;
+        top: 70%;
+        right: 10%;
+        animation: float 8s ease-in-out infinite reverse;
+      }
+      
+      .floating-element:nth-child(3) {
+        width: 100px;
+        height: 100px;
+        bottom: 10%;
+        left: 70%;
+        animation: float 7s ease-in-out infinite;
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .service-icon {
+        font-size: 3rem;
+        color: rgb(170, 107, 228);
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+      }
+      
+      .service-card:hover .service-icon {
+        transform: scale(1.1);
+        color: rgb(192, 144, 237);
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      .service-card:hover {
+        transform: translateY(-12px) scale(1.03) rotate(-1deg);
+        box-shadow: 0 16px 32px rgba(170, 107, 228, 0.18);
+      }
+      
+      .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 20px auto;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgb(170, 107, 228) 0%, rgb(192, 144, 237) 100%);
+        box-shadow: 0 2px 8px rgba(170,107,228,0.12);
+        color: #fff;
+        font-size: 2.2rem;
+      }
+      
+      .service-card h2 {
+        margin-bottom: 15px;
+        color: rgb(192, 144, 237);
+      }
+      
+      .service-card p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      
+      @media (max-width: 1024px) {
+        .services-container {
+          grid-template-columns: repeat(2, 1fr);
+          padding: 15px;
+        }
+      }
+      
+      @media (max-width: 640px) {
+        .services-container {
+          grid-template-columns: 1fr;
+          padding: 15px;
+        }
+      }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+    
+    <main class="container mx-auto px-4 py-8 mt-20">
+        <div class="text-center mb-12 animate-float">
+            <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-accent to-accentlight bg-clip-text text-transparent">Services</h1>
+            <div class="w-24 h-1 mx-auto mb-4 rounded-full bg-gradient-to-r from-accent to-accentlight"></div>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                Explore a range of services designed to help you grow, innovate, and succeed in your digital journey. 
+                From mentorship to development, I offer solutions tailored to your needs.
+            </p>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card sparkle-container animate-float" style="animation-delay: 0.1s;">
+                <div class="service-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h2 class="text-xl font-semibold mb-3 text-accentlight">One-to-One Mentorship</h2>
+                <p class="text-gray-300 mb-6 flex-grow">
+                    Personalized guidance and support to help you master web development, programming, or tech career growth. 
+                    Book a session for tailored advice and hands-on learning.
+                </p>
+                <div class="project-buttons">
+                  <a href="http://topmate.io/shashwat_ranjan/?utm_source=topmate&utm_medium=popup&utm_campaign=Page_Ready" 
+                     target="_blank" 
+                     class="view-project-link">
+                    <i class="fas fa-calendar-alt"></i> Book Appointment
+                  </a>
+                </div>
+            </div>
+            
+            <div class="service-card sparkle-container animate-float" style="animation-delay: 0.2s;">
+                <div class="service-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h2 class="text-xl font-semibold mb-3 text-accentlight">Web Development</h2>
+                <p class="text-gray-300 mb-6 flex-grow">
+                    Custom, responsive, and modern websites built with the latest technologies. 
+                    From landing pages to full web apps, I deliver solutions that fit your brand and goals.
+                </p>
+                <div class="project-buttons">
+                  <a href="../Contact.html" class="view-project-link">
+                    <i class="fas fa-envelope"></i> Get Quote
+                  </a>
+                </div>
+            </div>
+            
+            <div class="service-card sparkle-container animate-float" style="animation-delay: 0.3s;">
+                <div class="service-icon">
+                    <i class="fab fa-java"></i>
+                </div>
+                <h2 class="text-xl font-semibold mb-3 text-accentlight">Java Application Development</h2>
+                <p class="text-gray-300 mb-6 flex-grow">
+                    Robust Java applications with database integration, user-friendly interfaces, and scalable architecture. 
+                    Ideal for business automation, tools, or custom software needs.
+                </p>
+                <div class="project-buttons">
+                  <a href="../Contact.html" class="view-project-link">
+                    <i class="fas fa-envelope"></i> Discuss Project
+                  </a>
+                </div>
+            </div>
+            
+            <div class="service-card sparkle-container animate-float" style="animation-delay: 0.4s;">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="text-xl font-semibold mb-3 text-accentlight">Data Analysis & Evaluation</h2>
+                <p class="text-gray-300 mb-6 flex-grow">
+                    Transform raw data into actionable insights. I analyze databases, Excel files, and reports 
+                    to help you make informed, data-driven decisions for your business or project.
+                </p>
+                <div class="project-buttons">
+                  <a href="../Contact.html" class="view-project-link">
+                    <i class="fas fa-envelope"></i> Start Analysis
+                  </a>
+                </div>
+            </div>
+            
+            <div class="service-card sparkle-container animate-float" style="animation-delay: 0.5s;">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h2 class="text-xl font-semibold mb-3 text-accentlight">Design & Templates</h2>
+                <p class="text-gray-300 mb-6 flex-grow">
+                    Eye-catching templates and labels for business, events, or personal use. 
+                    Enhance your brand identity with custom designs tailored to your requirements.
+                </p>
+                <div class="project-buttons">
+                  <a href="../Contact.html" class="view-project-link">
+                    <i class="fas fa-envelope"></i> Order Design
+                  </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    
+    <script>
+        // Add sparkle effects to service cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const sparkleContainers = document.querySelectorAll('.sparkle-container');
+            
+            sparkleContainers.forEach(container => {
+                container.addEventListener('mouseenter', function() {
+                    createSparkle(this);
+                });
+            });
+            
+            function createSparkle(container) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.width = Math.random() * 4 + 2 + 'px';
+                sparkle.style.height = sparkle.style.width;
+                
+                container.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

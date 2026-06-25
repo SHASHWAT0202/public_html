@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRDO Project Internship | Shashwat Ranjan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body class="bg-gradient-to-br from-primary via-secondary to-accent text-white font-poppins overflow-x-hidden">
+    <!-- Fixed animated background -->
+    <div class="fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent"></div>
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-accent to-accentlight blur-3xl animate-float"></div>
+        <div class="absolute top-3/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-accentlight to-accent blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-gradient-to-r from-accent to-secondary blur-2xl animate-pulse-slow"></div>
+      </div>
+    </div>
+
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main class="min-h-screen pt-20 pb-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            
+            <!-- Back Button -->
+            <div class="mb-8">
+                <a href="../index.html" class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Portfolio
+                </a>
+            </div>
+
+            <!-- Header Section -->
+            <div class="text-center mb-12 animate-float">
+                <div class="w-24 h-24 mx-auto mb-6 bg-white/10 rounded-lg flex items-center justify-center p-2 border border-red-600/30">
+                    <img src="../publicimg/DRDO LOGO.jpg" alt="DRDO Logo" class="w-full h-full object-contain">
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-accentlight via-accent to-accentlight animate-pulse-slow">
+                    My Journey at DRDO Jodhpur: Where Research Meets Discipline
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed italic">
+                    "Some experiences don't just teach you — they transform how you think, build, and aspire."
+                </p>
+            </div>
+
+            <!-- Blog Content -->
+            <div class="bg-[rgba(255,255,255,0.05)] backdrop-blur-lg rounded-xl p-8 border border-white/10 shadow-2xl">
+                
+                <!-- Introduction -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-building mr-3"></i>Introduction
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        As a computer engineering student passionate about artificial intelligence and deep learning, I always sought opportunities that challenged my limits — projects that combined research depth with real-world relevance.
+                    </p>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        That dream took shape when I was selected for a research internship at the <strong class="text-accentlight">Defence Research and Development Organisation (DRDO), Jodhpur</strong> — one of India's most prestigious research institutions dedicated to innovation in science and defense.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        This experience became a defining milestone — one that reshaped how I viewed technology, responsibility, and purpose.
+                    </p>
+                </div>
+
+                <!-- Getting Started -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-rocket mr-3"></i>Getting Started
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Receiving the official confirmation mail from DRDO was surreal. It was a moment of pride and anticipation — stepping into an environment known for world-class research and national impact.
+                    </p>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        After completing the required security and verification processes, I was assigned a machine learning–based project under the guidance of senior scientists. It focused on exploring advanced AI architectures and their real-world applications within constrained and high-integrity systems.
+                    </p>
+                    
+                    <!-- Campus and Internship Images -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                        <div class="rounded-lg overflow-hidden shadow-lg">
+                            <img src="../publicimg/drdo1.jpg" alt="DRDO Campus and Research Environment" class="w-full h-64 object-cover" />
+                            <p class="text-sm text-gray-400 mt-2 text-center">Mehrangarh Fort Jodhpur</p>
+                        </div>
+                        <div class="rounded-lg overflow-hidden shadow-lg">
+                            <img src="../publicimg/drdo2.jpg" alt="DRDO Internship Experience" class="w-full h-64 object-cover" />
+                            <p class="text-sm text-gray-400 mt-2 text-center">Umedh Palace Jodhpur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Work -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-brain mr-3"></i>The Core Work
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Due to confidentiality protocols, I cannot disclose project specifics — but my research direction centered around <strong class="text-accentlight">Generative Adversarial Networks (GANs)</strong>, particularly CycleGANs used in image-to-image translation and domain adaptation.
+                    </p>
+                    
+                    <p class="text-gray-300 mb-4 leading-relaxed">This internship pushed me to explore the depths of neural architecture design, focusing on:</p>
+                    
+                    <div class="bg-secondary/30 rounded-lg p-6 mb-6">
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <i class="fas fa-cog text-accent mr-3 mt-1"></i>
+                                <span>Enhancing training stability of adversarial models</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-image text-accent mr-3 mt-1"></i>
+                                <span>Optimizing high-resolution image generation pipelines</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-database text-accent mr-3 mt-1"></i>
+                                <span>Managing dataset transformation and model convergence</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-shield-alt text-accent mr-3 mt-1"></i>
+                                <span>Conducting experiments in secure, research-grade environments</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <p class="text-gray-300 leading-relaxed">
+                        Every iteration taught me more about balancing theoretical models with practical system constraints, under the guidance of scientists who emphasized clarity, precision, and disciplined execution.
+                    </p>
+                </div>
+
+                <!-- Environment -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-cogs mr-3"></i>The Environment: Precision in Every Step
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        The DRDO research environment is built on <strong class="text-accentlight">discipline, documentation, and integrity</strong>. Every experiment required structured logs, verified data handling, and a well-documented approach — no shortcuts, no assumptions.
+                    </p>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        This disciplined workflow taught me that real innovation emerges from structured effort, not spontaneous inspiration.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Even the smallest improvement — whether in code optimization or model accuracy — carried immense importance.
+                    </p>
+                </div>
+
+                <!-- Key Learnings -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-lightbulb mr-3"></i>Key Learnings
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        My journey at DRDO Jodhpur left me with lessons that go far beyond AI models:
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">1. Research demands patience</h3>
+                            <p class="text-gray-300">Training a deep learning model isn't just computation — it's observation, correction, and persistence.</p>
+                        </div>
+                        
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">2. Documentation is everything</h3>
+                            <p class="text-gray-300">Every experiment was logged and justified, teaching me the power of research reproducibility.</p>
+                        </div>
+                        
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">3. Balance theory and practicality</h3>
+                            <p class="text-gray-300">GANs may look perfect in papers, but real-world deployment demands adaptability and precision.</p>
+                        </div>
+                        
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">4. Work with humility and responsibility</h3>
+                            <p class="text-gray-300">Handling sensitive systems cultivates respect for process, data, and the purpose behind technology.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Growth Beyond Code -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-compass mr-3"></i>Growth Beyond Code
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Beyond technical growth, DRDO taught me the researcher's mindset — to question assumptions, think deeply, and maintain clarity in complex scenarios.
+                    </p>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Working alongside experienced scientists reshaped how I approach problem-solving — moving from <em>"what works"</em> to <em>"why it works."</em>
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Each day, from code reviews to project discussions, was a lesson in professionalism, clarity, and focus.
+                    </p>
+                </div>
+
+                <!-- Conclusion -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-flag-checkered mr-3"></i>Conclusion
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        My internship at DRDO Jodhpur wasn't just another academic requirement — it was a chapter that strengthened my belief in purposeful technology.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        I walked in as a student eager to learn AI — I walked out as someone who understood how AI, research, and discipline converge to create lasting impact.
+                    </p>
+                    
+                    <div class="bg-gradient-to-r from-accent/20 to-accentlight/20 rounded-lg p-6 border-l-4 border-accent">
+                        <p class="text-lg italic text-center text-accentlight font-medium">
+                            "At DRDO, I didn't just train models — I trained my mindset."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Final Words -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-pen mr-3"></i>Final Words
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        For any student aspiring to work at DRDO or in research organizations — <strong class="text-accentlight">embrace it wholeheartedly</strong>. You'll not only refine your technical skills but also evolve as a thinker, a problem-solver, and a professional.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Looking back, the journey wasn't just about coding GANs or optimizing performance metrics — it was about understanding how technology can serve the greater good.
+                    </p>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center pt-8 border-t border-accent/30">
+                    <a href="../index.html" class="inline-flex items-center px-6 py-3 bg-accent hover:bg-accent/80 rounded-lg transition-colors">
+                        <i class="fas fa-home mr-2"></i>
+                        Return to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    <script src="../components.js"></script>
+</body>
+</html>

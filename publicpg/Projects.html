@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Projects | Shashwat Ranjan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+      .skill-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .skill-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(to right, rgb(170, 107, 228), rgb(146, 76, 209));
+      }
+      
+      .skill-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .skill-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        background: linear-gradient(to right, rgb(170, 107, 228), rgb(146, 76, 209));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      
+      .skill-percentage {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: white;
+      }
+
+      .sparkle-container {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .sparkle {
+        position: absolute;
+        background-color: white;
+        border-radius: 50%;
+        animation: sparkle-animation 1.5s linear infinite;
+        z-index: 1;
+        opacity: 0;
+      }
+      
+      @keyframes sparkle-animation {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 1rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, rgb(170, 107, 228), rgb(192, 144, 237));
+        border-radius: 4px;
+        transition: width 2s ease;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-br from-primary via-secondary to-accent text-white font-poppins overflow-x-hidden">
+    <!-- Fixed animated background -->
+    <div class="fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent"></div>
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-accent to-accentlight blur-3xl animate-float"></div>
+        <div class="absolute top-3/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-accentlight to-accent blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-gradient-to-r from-accent to-secondary blur-2xl animate-pulse-slow"></div>
+      </div>
+    </div>
+
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main class="min-h-screen pt-20 pb-16">
+      <div class="container mx-auto px-4 max-w-7xl">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-16">
+          <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-accentlight via-accent to-accentlight animate-pulse-slow">
+            My Projects
+          </h1>
+          <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            A showcase of my development work, from web applications to AI-powered platforms. Each project represents a unique challenge and learning experience.
+          </p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- SmartSoil Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-green-900/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/projects/sms.jpg" alt="SmartSoil Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-seedling text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">SmartSoil</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">AI-powered platform for soil health analysis using satellite data and machine learning. Provides fertility insights and crop recommendations for farmers.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">AI/ML</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Agriculture</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Satellite Data</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="https://soils.vercel.app/" target="_blank" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CivicSync Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-blue-900/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/projects/cs.jpg" alt="CivicSync Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-city text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">CivicSync</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">Complaint management system for civic issues. Streamlines reporting and resolving municipal problems like potholes and infrastructure issues.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Civic Tech</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Management</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Full Stack</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="https://civicsync.vercel.app/" target="_blank" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Serenity Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-purple-900/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/projects/ss.jpg" alt="Serenity Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-brain text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">Serenity</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">Digital mental wellness platform with AI-driven interactions, facial analysis, and personalized mindfulness recommendations for mental relaxation.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Mental Health</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">AI</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Wellness</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="https://serenitycm.vercel.app/" target="_blank" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-accent/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/projects/portpf.jpg" alt="Portfolio Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-user text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">Portfolio Website</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">Modern, responsive portfolio website showcasing my projects, skills, and achievements. Built with modern web technologies and glass-morphism design.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Web Design</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Responsive</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Modern UI</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Car Khareedo Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-orange-900/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/projects/carkh.jpg" alt="Car Khareedo Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-car text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">Car Khareedo</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">Online car marketplace platform for buying and selling vehicles. Features advanced search filters, detailed listings, and secure transaction processing.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">E-commerce</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Marketplace</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Automotive</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prescripto Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-blue-900/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/projects/pres.jpg" alt="Prescripto Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-user-md text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">Prescripto</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">Full-stack doctor appointment booking platform built with MERN stack. Features patient registration, doctor profiles, appointment scheduling, and secure payment integration.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">MERN Stack</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Healthcare</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Full Stack</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Booking System</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orphanage Management System Project -->
+          <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+            <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="h-48 bg-purple-900/20 flex items-center justify-center mb-4">
+                  <img src="../publicimg/ocms.jpg" alt="Orphanage Management System" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center mb-3">
+                    <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                      <i class="fas fa-heart text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-accent">Orphanage Management System</h3>
+                  </div>
+                  <p class="text-gray-300 mb-4 text-sm">A Java Swing-based application that manages child records in an orphanage, including adding, viewing, and deleting child information stored in a MySQL database.</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Java Swing</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">MySQL</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Desktop App</span>
+                    <span class="px-2 py-1 bg-accent/20 text-accentlight rounded text-xs">Database</span>
+                  </div>
+                  <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-accent hover:bg-accent/80 px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-download mr-1"></i> Report
+                    </a>
+                    <a href="#" class="flex-1 bg-secondary hover:bg-secondary/60 border border-accent px-3 py-2 rounded text-center text-sm transition-colors">
+                      <i class="fas fa-eye mr-1"></i> View Project
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center mt-16">
+          <a href="../index.html" class="inline-flex items-center px-6 py-3 bg-secondary hover:bg-secondary/60 border-2 border-accent rounded-lg transition-all duration-300 group">
+            <i class="fas fa-home mr-2 transform transition-transform group-hover:-translate-x-1"></i>
+            <span>Back to Home</span>
+          </a>
+        </div>
+
+        <!-- Programming Languages -->
+        <div class="mb-16">
+          <h2 class="text-3xl font-bold mb-8 text-center text-accent">Programming Languages</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+            
+            <!-- HTML/CSS -->
+            <div class="skill-card sparkle-container text-center" data-skill="HTML/CSS">
+              <i class="fab fa-html5 skill-icon"></i>
+              <div class="skill-percentage">90%</div>
+              <p class="font-medium text-gray-300">HTML/CSS</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%;"></div>
+              </div>
+              <!-- Sparkles -->
+              <div class="sparkle" style="top: 20%; left: 15%; width: 4px; height: 4px; animation-delay: 0s;"></div>
+              <div class="sparkle" style="top: 60%; left: 85%; width: 5px; height: 5px; animation-delay: 0.3s;"></div>
+              <div class="sparkle" style="top: 40%; left: 45%; width: 3px; height: 3px; animation-delay: 0.5s;"></div>
+              <div class="sparkle" style="top: 75%; left: 30%; width: 4px; height: 4px; animation-delay: 0.7s;"></div>
+              <div class="sparkle" style="top: 10%; left: 75%; width: 6px; height: 6px; animation-delay: 1s;"></div>
+            </div>
+            
+            <!-- JavaScript -->
+            <div class="skill-card sparkle-container text-center" data-skill="JavaScript">
+              <i class="fab fa-js-square skill-icon"></i>
+              <div class="skill-percentage">65%</div>
+              <p class="font-medium text-gray-300">JavaScript</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%;"></div>
+              </div>
+              <!-- Sparkles -->
+              <div class="sparkle" style="top: 30%; left: 20%; width: 4px; height: 4px; animation-delay: 0.2s;"></div>
+              <div class="sparkle" style="top: 55%; left: 80%; width: 5px; height: 5px; animation-delay: 0.5s;"></div>
+              <div class="sparkle" style="top: 70%; left: 40%; width: 3px; height: 3px; animation-delay: 0.8s;"></div>
+              <div class="sparkle" style="top: 15%; left: 60%; width: 4px; height: 4px; animation-delay: 1.1s;"></div>
+              <div class="sparkle" style="top: 45%; left: 15%; width: 6px; height: 6px; animation-delay: 1.4s;"></div>
+            </div>
+            
+            <!-- Java -->
+            <div class="skill-card sparkle-container text-center" data-skill="Java">
+              <i class="fab fa-java skill-icon"></i>
+              <div class="skill-percentage">80%</div>
+              <p class="font-medium text-gray-300">Java</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+              </div>
+              <!-- Sparkles -->
+              <div class="sparkle" style="top: 25%; left: 25%; width: 4px; height: 4px; animation-delay: 0.1s;"></div>
+              <div class="sparkle" style="top: 50%; left: 70%; width: 5px; height: 5px; animation-delay: 0.4s;"></div>
+              <div class="sparkle" style="top: 75%; left: 50%; width: 3px; height: 3px; animation-delay: 0.7s;"></div>
+              <div class="sparkle" style="top: 35%; left: 35%; width: 4px; height: 4px; animation-delay: 1s;"></div>
+              <div class="sparkle" style="top: 60%; left: 85%; width: 6px; height: 6px; animation-delay: 1.3s;"></div>
+            </div>
+            
+            <!-- Python -->
+            <div class="skill-card sparkle-container text-center" data-skill="Python">
+              <i class="fab fa-python skill-icon"></i>
+              <div class="skill-percentage">75%</div>
+              <p class="font-medium text-gray-300">Python</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%;"></div>
+              </div>
+              <!-- Sparkles -->
+              <div class="sparkle" style="top: 20%; left: 30%; width: 4px; height: 4px; animation-delay: 0.15s;"></div>
+              <div class="sparkle" style="top: 45%; left: 75%; width: 5px; height: 5px; animation-delay: 0.45s;"></div>
+              <div class="sparkle" style="top: 65%; left: 40%; width: 3px; height: 3px; animation-delay: 0.75s;"></div>
+              <div class="sparkle" style="top: 10%; left: 65%; width: 4px; height: 4px; animation-delay: 1.05s;"></div>
+              <div class="sparkle" style="top: 50%; left: 20%; width: 6px; height: 6px; animation-delay: 1.35s;"></div>
+            </div>
+            
+            <!-- C++ -->
+            <div class="skill-card sparkle-container text-center" data-skill="C++">
+              <i class="fab fa-cuttlefish skill-icon"></i>
+              <div class="skill-percentage">70%</div>
+              <p class="font-medium text-gray-300">C++</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%;"></div>
+              </div>
+              <!-- Sparkles -->
+              <div class="sparkle" style="top: 15%; left: 35%; width: 4px; height: 4px; animation-delay: 0.25s;"></div>
+              <div class="sparkle" style="top: 40%; left: 65%; width: 5px; height: 5px; animation-delay: 0.55s;"></div>
+              <div class="sparkle" style="top: 60%; left: 25%; width: 3px; height: 3px; animation-delay: 0.85s;"></div>
+              <div class="sparkle" style="top: 25%; left: 55%; width: 4px; height: 4px; animation-delay: 1.15s;"></div>
+              <div class="sparkle" style="top: 70%; left: 75%; width: 6px; height: 6px; animation-delay: 1.45s;"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Web Technologies -->
+        <div class="mb-16">
+          <h2 class="text-3xl font-bold mb-8 text-center text-accent">Web Technologies & Frameworks</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- React -->
+            <div class="skill-card text-center">
+              <i class="fab fa-react skill-icon"></i>
+              <div class="skill-percentage">75%</div>
+              <p class="font-medium text-gray-300">React.js</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <!-- Node.js -->
+            <div class="skill-card text-center">
+              <i class="fab fa-node-js skill-icon"></i>
+              <div class="skill-percentage">70%</div>
+              <p class="font-medium text-gray-300">Node.js</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+
+            <!-- Next.js -->
+            <div class="skill-card text-center">
+              <i class="fas fa-layer-group skill-icon"></i>
+              <div class="skill-percentage">65%</div>
+              <p class="font-medium text-gray-300">Next.js</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%;"></div>
+              </div>
+            </div>
+
+            <!-- Tailwind CSS -->
+            <div class="skill-card text-center">
+              <i class="fas fa-palette skill-icon"></i>
+              <div class="skill-percentage">90%</div>
+              <p class="font-medium text-gray-300">Tailwind CSS</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%;"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Databases & Tools -->
+        <div class="mb-16">
+          <h2 class="text-3xl font-bold mb-8 text-center text-accent">Databases & Development Tools</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- MongoDB -->
+            <div class="skill-card text-center">
+              <i class="fas fa-database skill-icon"></i>
+              <div class="skill-percentage">75%</div>
+              <p class="font-medium text-gray-300">MongoDB</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="skill-card text-center">
+              <i class="fas fa-server skill-icon"></i>
+              <div class="skill-percentage">70%</div>
+              <p class="font-medium text-gray-300">MySQL</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+
+            <!-- Git -->
+            <div class="skill-card text-center">
+              <i class="fab fa-git-alt skill-icon"></i>
+              <div class="skill-percentage">85%</div>
+              <p class="font-medium text-gray-300">Git & GitHub</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <!-- VS Code -->
+            <div class="skill-card text-center">
+              <i class="fas fa-code skill-icon"></i>
+              <div class="skill-percentage">90%</div>
+              <p class="font-medium text-gray-300">VS Code</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%;"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- AI/ML & Emerging Technologies -->
+        <div class="mb-16">
+          <h2 class="text-3xl font-bold mb-8 text-center text-accent">AI/ML & Emerging Technologies</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Machine Learning -->
+            <div class="skill-card text-center">
+              <i class="fas fa-brain skill-icon"></i>
+              <div class="skill-percentage">60%</div>
+              <p class="font-medium text-gray-300">Machine Learning</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <!-- TensorFlow -->
+            <div class="skill-card text-center">
+              <i class="fas fa-robot skill-icon"></i>
+              <div class="skill-percentage">50%</div>
+              <p class="font-medium text-gray-300">TensorFlow</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <!-- Data Analysis -->
+            <div class="skill-card text-center">
+              <i class="fas fa-chart-line skill-icon"></i>
+              <div class="skill-percentage">70%</div>
+              <p class="font-medium text-gray-300">Data Analysis</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center">
+          <a href="../index.html" class="inline-flex items-center px-6 py-3 bg-secondary hover:bg-secondary/60 border-2 border-accent rounded-lg transition-all duration-300 group">
+            <i class="fas fa-home mr-2 transform transition-transform group-hover:-translate-x-1"></i>
+            <span>Back to Home</span>
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    <script src="../components.js"></script>
+  </body>
+</html>

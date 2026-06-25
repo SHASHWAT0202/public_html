@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Special Thanks | Shashwat Ranjan</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)',
+            },
+            animation: {
+              float: 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script src="/components.js" defer></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: linear-gradient(135deg, rgb(0, 0, 33) 0%, rgb(18, 18, 62) 100%);
+        color: white;
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(circle at 20% 80%, rgba(170, 107, 228, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(146, 76, 209, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(170, 107, 228, 0.05) 0%, transparent 50%);
+        z-index: -1;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .floating-element {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(170, 107, 228, 0.3), rgba(146, 76, 209, 0.3));
+        filter: blur(1px);
+        z-index: -1;
+      }
+
+      .floating-element:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 10%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .floating-element:nth-child(2) {
+        width: 60px;
+        height: 60px;
+        top: 70%;
+        right: 10%;
+        animation: float 8s ease-in-out infinite reverse;
+      }
+
+      .floating-element:nth-child(3) {
+        width: 100px;
+        height: 100px;
+        bottom: 10%;
+        left: 70%;
+        animation: float 7s ease-in-out infinite;
+      }
+
+      .thanks-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .thanks-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .thanks-card h2 {
+        color: rgb(192, 144, 237);
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .highlight {
+        color: rgb(192, 144, 237);
+        font-weight: 600;
+      }
+
+      .heart-icon {
+        color: #ff6b6b;
+        margin: 0 0.25rem;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating background elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+    <main class="container mx-auto px-4 py-8 mt-20">
+      <div class="text-center mb-12 animate-float">
+        <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-accent to-accentlight bg-clip-text text-transparent">
+          Special Thanks <i class="heart-icon fas fa-heart"></i>
+        </h1>
+        <div class="w-24 h-1 mx-auto mb-4 rounded-full bg-gradient-to-r from-accent to-accentlight"></div>
+        <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+          Heartfelt gratitude to the people who shaped my journey and inspired my passion for technology and learning.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto space-y-8">
+
+        <!-- Family -->
+        <div class="thanks-card animate-float" style="animation-delay: 0.1s;">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-home text-2xl text-accent mr-3"></i>
+            <h2>My Family – My Foundation</h2>
+          </div>
+          <p>
+            I owe everything to my family — their love, patience, and belief have been my strength through every step of this journey.
+          </p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-user text-accent mr-2"></i> <span class="highlight">My Father:</span> Mr. <b>Ashesh Ranjan Verma</b> – for teaching me discipline, perseverance, and purpose.</li>
+            <li><i class="fas fa-user text-accent mr-2"></i> <span class="highlight">My Mother:</span> Mrs. <b>Kirti Verma</b> – for her endless love, encouragement, and emotional strength that keeps me going.</li>
+          </ul>
+        </div>
+
+        <!-- Teachers & Mentors -->
+        <div class="thanks-card animate-float" style="animation-delay: 0.2s;">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-chalkboard-teacher text-2xl text-accent mr-3"></i>
+            <h2>My Mentors & Teachers</h2>
+          </div>
+          <p>
+            To all my teachers and mentors — thank you for nurturing my curiosity, shaping my mindset, and guiding me with wisdom and care.
+          </p>
+          <p>
+            Special thanks to <span class="highlight">Mr. Anand Srivastava</span> for making me fall in love with coding, especially <span class="highlight">Java</span>.  
+            His teaching ignited a lifelong passion for programming and problem-solving.
+          </p>
+          <p>
+            A heartfelt thank you to <span class="highlight">Miss Hemlata Chandra</span> — my UKG class teacher — for her immense love, kindness, and unwavering guidance throughout my entire educational journey.  
+            From my earliest days in school to where I am today, her blessings have always been my guiding light.
+          </p>
+        </div>
+
+        <!-- Online Inspirations -->
+        <div class="thanks-card animate-float" style="animation-delay: 0.3s;">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-laptop-code text-2xl text-accent mr-3"></i>
+            <h2>Online Inspirations</h2>
+          </div>
+          <p>
+            My sincere appreciation to the incredible educators and creators who made learning accessible and enjoyable:
+          </p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-code text-accent mr-2"></i> <span class="highlight">Love Babbar</span> – for his structured DSA roadmap and mentorship for developers.</li>
+            <li><i class="fas fa-code text-accent mr-2"></i> <span class="highlight">CodeWithHarry</span> – for making programming concepts engaging and fun to learn.</li>
+            <li><i class="fas fa-code text-accent mr-2"></i> <span class="highlight">GeeksforGeeks</span> – for being an ever-reliable learning companion throughout my coding journey.</li>
+          </ul>
+        </div>
+
+        <!-- Closing -->
+        <div class="thanks-card animate-float" style="animation-delay: 0.4s;">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-star text-2xl text-accent mr-3"></i>
+            <h2>To Everyone Who Believed in Me</h2>
+          </div>
+          <p>
+            Each person mentioned above has contributed to my story in a unique way — and I carry their lessons, love, and encouragement with me always.
+          </p>
+          <div class="mt-6 p-4 bg-gradient-to-r from-accent/10 to-accentlight/10 rounded-lg border border-accent/20">
+            <p class="text-center text-lg">With deepest gratitude and respect — thank you all.</p>
+            <p class="text-right font-semibold mt-2 text-accentlight">
+              <i class="fas fa-signature mr-2"></i>- Shashwat Ranjan
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+  </body>
+</html>

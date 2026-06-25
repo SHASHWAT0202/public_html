@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Shashwat Ranjan - Next-Gen Developer Portfolio 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(248, 246, 244)',
+              secondary: 'rgb(245, 243, 240)',
+              accent: 'rgb(212, 175, 55)',
+              accentlight: 'rgb(244, 208, 63)',
+              rosegold: 'rgb(183, 110, 121)',
+              bronze: 'rgb(205, 127, 50)',
+              textdark: 'rgb(44, 44, 44)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient': 'gradient 15s ease infinite',
+              'spin-slow': 'spin 8s linear infinite',
+              'slideUp': 'slideUp 0.8s ease-out',
+              'fadeIn': 'fadeIn 1s ease-out',
+              'scaleIn': 'scaleIn 0.6s ease-out',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              gradient: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(100px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              scaleIn: {
+                '0%': { transform: 'scale(0.8)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" type="text/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Critical CSS to ensure the page displays correctly -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        background: linear-gradient(180deg, #faf9f7 0%, #f8f6f4 50%, #f5f3f0 100%);
+        color: #2c2c2c;
+        font-family: "Poppins", sans-serif;
+        position: relative;
+        overflow-x: hidden;
+      }
+      
+      /* Animated background particles - Golden */
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      
+      .particle {
+        position: absolute;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(244, 208, 63, 0.2));
+        border-radius: 50%;
+        animation: particleAnimation linear infinite;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+      }
+      
+      @keyframes particleAnimation {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(20px);
+          opacity: 0;
+        }
+      }
+      
+      /* Sparkle animation */
+      .sparkle-container {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .sparkle {
+        position: absolute;
+        background-color: white;
+        border-radius: 50%;
+        animation: sparkle-animation 1.5s linear infinite;
+        z-index: 1;
+        opacity: 0;
+      }
+      
+      @keyframes sparkle-animation {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+      
+      .skill-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        width: 200px;
+        transition: all 0.3s ease;
+      }
+      
+      .skill-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(to right, rgb(170, 107, 228), rgb(146, 76, 209));
+      }
+      
+      .skill-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+      
+      .skill-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        background: linear-gradient(to right, rgb(170, 107, 228), rgb(146, 76, 209));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      
+      .skill-percentage {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: white;
+      }
+      
+      /* Project card styles */
+      .project-card {
+        transition: all 0.4s ease;
+        transform-style: preserve-3d;
+        cursor: pointer;
+      }
+      
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+      
+      .project-card:hover img {
+        transform: scale(1.1);
+      }
+      
+      /* Modal styles */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 33, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 50;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .modal.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .modal-content {
+        background: rgb(18, 18, 62);
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(170, 107, 228, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      
+      .modal.show .modal-content {
+        transform: scale(1);
+      }
+    </style>
+    <!-- Component loader script -->
+    <script src="/components.js" defer></script>
+  </head>
+  <body>
+    <!-- Animated background effects -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+
+    <!-- Welcome Modal -->
+    <div class="modal" id="welcomeModal">
+      <div class="modal-content p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold text-accent">Welcome to my Portfolio!</h2>
+          <button id="closeModal" class="text-gray-400 hover:text-white">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <p class="mb-4">Thank you for visiting my portfolio website. Feel free to explore my projects and skills!</p>
+        <div class="flex justify-end">
+          <button id="dontShowAgain" class="text-sm text-gray-400 hover:text-accent mr-4">Don't show again</button>
+          <button id="continueButton" class="bg-accent px-4 py-2 rounded-md hover:bg-purple-800 transition-colors">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section with Modern Animation -->
+      <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 -z-10">
+          <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-primary opacity-90"></div>
+          
+          <!-- Floating Orbs - Gold Theme -->
+          <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-accent to-accentlight blur-3xl animate-float opacity-15"></div>
+          <div class="absolute top-3/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-rosegold to-bronze blur-3xl animate-float opacity-20" style="animation-delay: 2s;"></div>
+          <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-gradient-to-r from-accent to-accentlight blur-2xl animate-pulse-slow opacity-18"></div>
+          
+          <!-- Marble Veins Pattern -->
+          <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="marble-pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+                  <path d="M0,50 Q50,30 100,50 T200,50" fill="none" stroke="rgba(212, 175, 55, 0.3)" stroke-width="2"/>
+                  <path d="M0,100 Q50,80 100,100 T200,100" fill="none" stroke="rgba(205, 127, 50, 0.2)" stroke-width="1"/>
+                  <path d="M50,0 Q30,50 50,100 T50,200" fill="none" stroke="rgba(244, 208, 63, 0.2)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#marble-pattern)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="container mx-auto px-4 py-20">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="text-center lg:text-left space-y-8 animate-slideUp">
+              <div class="space-y-4">
+                <!-- Interactive Badge with Stats -->
+                <div class="inline-block">
+                  <div class="group px-6 py-3 bg-gradient-to-r from-accent/10 via-accentlight/10 to-accent/10 backdrop-blur-sm border-2 border-accent/40 rounded-full text-sm font-bold animate-pulse-slow cursor-pointer hover:border-accent/80 transition-all duration-500 hover:shadow-xl hover:shadow-accent/40 hover:scale-105">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-accent via-accentlight to-accent">
+                      <i class="fas fa-briefcase mr-2 group-hover:rotate-12 transition-transform duration-300"></i>Freelancer 💼 | 🚀 90+ Projects | 🎤 12+ Sessions
+                    </span>
+                  </div>
+                </div>
+                
+                <!-- Main Heading with Interactive Effects -->
+                <h1 class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight group cursor-pointer">
+                  <span class="block text-textdark mb-3 animate-fadeIn group-hover:text-accent transition-colors duration-300">Hi, I'm</span>
+                  <span class="block bg-clip-text text-transparent bg-gradient-to-r from-accent via-accentlight to-rosegold bg-[length:200%] animate-gradient drop-shadow-lg group-hover:scale-105 transition-transform duration-300 inline-block">
+                    Shashwat Ranjan
+                  </span>
+                </h1>
+                
+                <!-- Dynamic Role Text -->
+                <div class="space-y-3">
+                  <div class="text-xl md:text-2xl text-textdark font-medium">I am a passionate</div>
+                  <div id="element" class="text-2xl md:text-4xl font-bold text-accent min-h-[4rem] animate-pulse-slow drop-shadow-md"></div>
+                </div>
+                
+                <!-- Description -->
+                <p class="text-lg md:text-xl text-textdark max-w-2xl mx-auto lg:mx-0 leading-relaxed opacity-90">
+                  Third-year B.Tech Computer Science student at <span class="text-accent font-bold">Bennett University</span>, 
+                  specializing in <span class="text-bronze font-semibold">full-stack development</span>, 
+                  <span class="text-rosegold font-semibold">AI agentic models & automation</span>, and 
+                  <span class="text-accentlight font-semibold">chatbot development</span>. 
+                  Passionate about creating impactful digital experiences with <span class="text-bronze font-semibold">n8n workflows</span> and <span class="text-accent font-semibold">freelance client projects</span>.
+                </p>
+              </div>
+
+              <!-- CTA Buttons -->
+              <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                <button class="group relative overflow-hidden bg-gradient-to-r from-accent via-accentlight to-accent bg-[length:200%] px-10 py-5 rounded-full font-bold text-white text-lg transition-all duration-500 hover:shadow-2xl hover:shadow-accent/60 hover:scale-110 sparkle-container hover:bg-[length:100%] border-2 border-accent/50">
+                  <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-1000"></span>
+                  <a href="./publicfile/Shashwat Ranjan.pdf" target="_blank" class="relative z-10 flex items-center justify-center">
+                    <i class="fas fa-download mr-3 text-xl"></i>
+                    Download Resume
+                  </a>
+                </button>
+                
+                <button class="group bg-white/80 backdrop-blur-sm border-3 border-accent px-10 py-5 rounded-full font-bold text-textdark text-lg transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-2xl hover:shadow-accent/40 hover:scale-110">
+                  <a href="publicpg/Contact.html" class="flex items-center justify-center">
+                    <i class="fas fa-paper-plane mr-3 text-xl"></i>
+                    Get In Touch
+                  </a>
+                </button>
+              </div>
+
+              <!-- Social Links with Enhanced Animation -->
+              <div class="flex justify-center lg:justify-start space-x-6 pt-6">
+                <a href="https://www.linkedin.com/in/shashwat-ranjan-16261b390/" target="_blank" rel="noopener noreferrer" class="group">
+                  <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:rotate-6 group-hover:shadow-2xl group-hover:shadow-blue-500/60">
+                    <i class="fab fa-linkedin-in text-white text-2xl"></i>
+                  </div>
+                </a>
+                <a href="https://github.com/ShashwatRanjan2002" target="_blank" class="group">
+                  <div class="w-14 h-14 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:rotate-6 group-hover:shadow-2xl group-hover:shadow-gray-700/60">
+                    <i class="fab fa-github text-white text-2xl"></i>
+                  </div>
+                </a>
+                <a href="mailto:shashwatranjan02@gmail.com" class="group">
+                  <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:rotate-6 group-hover:shadow-2xl group-hover:shadow-red-500/60">
+                    <i class="fas fa-envelope text-white text-2xl"></i>
+                  </div>
+                </a>
+                <a href="https://www.instagram.com/shashwat0202?igsh=aDd3dWljc2hpeHRz" target="_blank" class="group">
+                  <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:rotate-6 group-hover:shadow-2xl group-hover:shadow-pink-500/60">
+                    <i class="fab fa-instagram text-white text-2xl"></i>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero Image with Ultra-Modern Design -->
+            <div class="flex justify-center lg:justify-end animate-float" style="animation-delay: 0.5s;">
+              <div class="relative">
+                <!-- Decorative Elements with Glow -->
+                <div class="absolute -top-12 -left-12 w-24 h-24 border-4 border-accent/30 rounded-full animate-spin-slow"></div>
+                <div class="absolute -bottom-12 -right-12 w-20 h-20 bg-gradient-to-r from-accent to-accentlight rounded-2xl animate-float blur-sm" style="animation-delay: 1s;"></div>
+                <div class="absolute top-1/2 -left-20 w-10 h-10 bg-accentlight/50 rounded-full animate-pulse-slow blur-sm"></div>
+                
+                <!-- Main Image Container with Enhanced Glassmorphism & Interactivity -->
+                <div class="relative p-2 bg-gradient-to-br from-accent/20 via-accentlight/20 to-accent/20 backdrop-blur-sm rounded-[3rem] border-2 border-accent/30 shadow-2xl shadow-accent/30 hover:border-accent/60 hover:shadow-accent/50 transition-all duration-500 group cursor-pointer">
+                  <!-- Inner Glow Effect -->
+                  <div class="absolute inset-0 rounded-[3rem] bg-gradient-to-tr from-accent/10 to-transparent group-hover:from-accent/20 transition-all duration-500"></div>
+                  
+                  <!-- Rotating Ring on Hover -->
+                  <div class="absolute inset-0 rounded-[3rem] border-4 border-transparent group-hover:border-accent/30 group-hover:animate-spin-slow transition-all duration-1000"></div>
+                  
+                  <div class="relative overflow-hidden rounded-[2.5rem]">
+                    <img src="./publicimg/img1.png" alt="Shashwat Ranjan" class="w-80 h-80 md:w-[28rem] md:h-[28rem] lg:w-[32rem] lg:h-[32rem] object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2" />
+                    
+                    <!-- Overlay Gradient on Hover with Text -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-accentlight/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                      <div class="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-200">
+                        <i class="fas fa-code text-5xl mb-3"></i>
+                        <p class="text-xl font-bold">Freelance Developer</p>
+                        <p class="text-sm">Available for Projects</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Floating Achievement Badges with Correct Stats -->
+                  <div class="absolute -top-8 -right-8 bg-gradient-to-br from-secondary/95 to-primary/95 backdrop-blur-xl border-2 border-accent/40 rounded-3xl p-6 animate-float shadow-xl shadow-accent/30 hover:scale-110 transition-transform duration-300 cursor-pointer group" style="animation-delay: 2s;">
+                    <div class="text-center">
+                      <div class="text-3xl font-black bg-clip-text text-transparent bg-gradient-to-r from-accent to-accentlight group-hover:scale-110 transition-transform duration-300">90+</div>
+                      <div class="text-xs text-textdark font-semibold mt-1">Projects</div>
+                    </div>
+                  </div>
+                  
+                  <div class="absolute -bottom-8 -left-8 bg-gradient-to-br from-secondary/95 to-primary/95 backdrop-blur-xl border-2 border-accentlight/40 rounded-3xl p-6 animate-float shadow-xl shadow-accentlight/30 hover:scale-110 transition-transform duration-300 cursor-pointer group" style="animation-delay: 3s;">
+                    <div class="text-center">
+                      <div class="text-3xl font-black bg-clip-text text-transparent bg-gradient-to-r from-accentlight to-accent group-hover:scale-110 transition-transform duration-300">100%</div>
+                      <div class="text-xs text-textdark font-semibold mt-1">Client Satisfaction</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Ambient Glow Effects -->
+                <div class="absolute inset-0 bg-gradient-to-r from-accent/20 to-accentlight/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scroll Indicator - Enhanced -->
+          <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="flex flex-col items-center space-y-2">
+              <div class="w-7 h-12 border-3 border-accent/60 rounded-full flex justify-center p-2">
+                <div class="w-2 h-4 bg-gradient-to-b from-accent to-accentlight rounded-full animate-pulse"></div>
+              </div>
+              <p class="text-xs text-gray-400 font-medium tracking-wider">SCROLL DOWN</p>
+              <i class="fas fa-chevron-down text-accent text-sm animate-bounce"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <hr class="border-t border-white/20 w-4/5 mx-auto animate-pulse-slow" />
+      
+      <!-- ============================== -->
+      <!-- DOMAINS & EXPERTISE SECTION -->
+      <!-- ============================== -->
+      <section class="relative z-10 py-16 md:py-24">
+        <div class="container mx-auto px-4">
+          <!-- Section Header -->
+          <div class="text-center mb-16">
+            <div class="inline-block px-6 py-3 bg-gradient-to-r from-accent/20 to-accentlight/20 backdrop-blur-sm border border-accent/30 rounded-full text-accent text-sm font-medium mb-6 animate-pulse-slow">
+              <i class="fas fa-star mr-2"></i>My Expertise
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-accent via-accentlight to-accent">
+              Domains I Work In
+            </h2>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Specializing in cutting-edge technologies and innovative solutions across multiple domains
+            </p>
+          </div>
+
+          <!-- Domain Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            
+            <!-- Full-Stack Development -->
+            <a href="publicpg/Projects.html" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-primary/80 p-1 transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+              <div class="relative h-full bg-secondary/90 backdrop-blur-sm rounded-3xl p-8">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-accent/30 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="relative z-10">
+                  <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fas fa-code text-white text-2xl"></i>
+                  </div>
+                  
+                  <h3 class="text-2xl font-bold mb-4 text-accent group-hover:text-accentlight transition-colors">
+                    Full-Stack Development
+                  </h3>
+                  
+                  <p class="text-textdark mb-6 leading-relaxed">
+                    Expert in building scalable web applications with modern frameworks and technologies. Proficient in React, Node.js, Python Django, and database management.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full text-sm text-blue-700 font-semibold">React</span>
+                    <span class="px-3 py-1 bg-green-500/20 border border-green-500/30 rounded-full text-sm text-green-700 font-semibold">Node.js</span>
+                    <span class="px-3 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded-full text-sm text-yellow-700 font-semibold">Python</span>
+                    <span class="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-sm text-purple-700 font-semibold">MongoDB</span>
+                  </div>
+                  
+                  <div class="flex items-center text-accent font-semibold">
+                    <span>90+ Projects Delivered</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- AI Agentic Models & Automation -->
+            <a href="publicpg/Projects.html" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-primary/80 p-1 transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+              <div class="relative h-full bg-secondary/90 backdrop-blur-sm rounded-3xl p-8">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/30 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="relative z-10">
+                  <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fas fa-robot text-white text-2xl"></i>
+                  </div>
+                  
+                  <h3 class="text-2xl font-bold mb-4 text-accent group-hover:text-accentlight transition-colors">
+                    AI Agentic Models & Automation
+                  </h3>
+                  
+                  <p class="text-textdark mb-6 leading-relaxed">
+                    Building intelligent AI agents and custom automation workflows using cutting-edge technologies. Specialized in n8n, chatbot development, and workflow orchestration.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-sm text-purple-700 font-semibold">AI Agents</span>
+                    <span class="px-3 py-1 bg-pink-500/20 border border-pink-500/30 rounded-full text-sm text-pink-700 font-semibold">n8n</span>
+                    <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/30 rounded-full text-sm text-indigo-700 font-semibold">Chatbots</span>
+                    <span class="px-3 py-1 bg-violet-500/20 border border-violet-500/30 rounded-full text-sm text-violet-700 font-semibold">Workflows</span>
+                  </div>
+                  
+                  <div class="flex items-center text-accent font-semibold">
+                    <span>Advanced Automation</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Leadership & Mentorship -->
+            <a href="publicpg/About.html" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-primary/80 p-1 transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+              <div class="relative h-full bg-secondary/90 backdrop-blur-sm rounded-3xl p-8">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-green-500/30 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="relative z-10">
+                  <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fas fa-users text-white text-2xl"></i>
+                  </div>
+                  
+                  <h3 class="text-2xl font-bold mb-4 text-accent group-hover:text-accentlight transition-colors">
+                    Leadership & Mentorship
+                  </h3>
+                  
+                  <p class="text-textdark mb-6 leading-relaxed">
+                    Empowering 300+ students through personalized mentorship, career guidance, and skill development programs. Building future tech leaders.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-green-500/20 border border-green-500/30 rounded-full text-sm text-green-700 font-semibold">GSSoC Mentor</span>
+                    <span class="px-3 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full text-sm text-blue-700 font-semibold">Team Lead</span>
+                    <span class="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-sm text-purple-700 font-semibold">LTS Graduate</span>
+                  </div>
+                  
+                  <div class="flex items-center text-accent font-semibold">
+                    <span>300+ Students Mentored</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Freelance Client Work -->
+            <a href="publicpg/Projects.html" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-primary/80 p-1 transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+              <div class="relative h-full bg-secondary/90 backdrop-blur-sm rounded-3xl p-8">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-500/30 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="relative z-10">
+                  <!-- Image for Freelance Work -->
+                  <div class="w-full h-40 mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-orange-100 to-yellow-50 flex items-center justify-center">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23fff5e6' width='400' height='300'/%3E%3Cg fill='%23d4af37' opacity='0.3'%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='300' cy='150' r='80'/%3E%3Ccircle cx='200' cy='200' r='50'/%3E%3C/g%3E%3Ctext x='200' y='150' font-family='Arial' font-size='48' fill='%23d4af37' text-anchor='middle' font-weight='bold'%3E💼%3C/text%3E%3C/svg%3E" alt="Freelance" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                  </div>
+                  
+                  <h3 class="text-2xl font-bold mb-4 text-accent group-hover:text-accentlight transition-colors">
+                    Freelance Client Projects
+                  </h3>
+                  
+                  <p class="text-textdark mb-6 leading-relaxed">
+                    Delivering professional solutions to clients worldwide with 100% satisfaction rate. Managed multiple projects with tight deadlines and exceptional quality.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-orange-500/20 border border-orange-500/30 rounded-full text-sm text-orange-700 font-semibold">Freelancer</span>
+                    <span class="px-3 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded-full text-sm text-yellow-700 font-semibold">Client Work</span>
+                    <span class="px-3 py-1 bg-red-500/20 border border-red-500/30 rounded-full text-sm text-red-700 font-semibold">100% Rating</span>
+                  </div>
+                  
+                  <div class="flex items-center text-accent font-semibold">
+                    <span>100% Client Satisfaction</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Competitive Programming -->
+            <a href="publicpg/Projects.html" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-primary/80 p-1 transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+              <div class="relative h-full bg-secondary/90 backdrop-blur-sm rounded-3xl p-8">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-yellow-500/30 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="relative z-10">
+                  <!-- Image for Competitive Programming -->
+                  <div class="w-full h-40 mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-yellow-100 to-orange-50 flex items-center justify-center">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23fffbeb' width='400' height='300'/%3E%3Cg fill='%23d4af37' opacity='0.2'%3E%3Crect x='50' y='100' width='80' height='120' rx='10'/%3E%3Crect x='160' y='80' width='80' height='140' rx='10'/%3E%3Crect x='270' y='120' width='80' height='100' rx='10'/%3E%3C/g%3E%3Ctext x='200' y='160' font-family='Arial' font-size='60' fill='%23d4af37' text-anchor='middle' font-weight='bold'%3E🏆%3C/text%3E%3C/svg%3E" alt="Competitive Programming" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                  </div>
+                  
+                  <h3 class="text-2xl font-bold mb-4 text-accent group-hover:text-accentlight transition-colors">
+                    Competitive Programming
+                  </h3>
+                  
+                  <p class="text-textdark mb-6 leading-relaxed">
+                    Strong problem-solving skills with expertise in algorithms and data structures. Active participant in coding competitions and hackathons.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-green-500/20 border border-green-500/30 rounded-full text-sm text-green-700 font-semibold">C++</span>
+                    <span class="px-3 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full text-sm text-blue-700 font-semibold">Java</span>
+                    <span class="px-3 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded-full text-sm text-yellow-700 font-semibold">DSA</span>
+                    <span class="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-sm text-purple-700 font-semibold">Algorithms</span>
+                  </div>
+                  
+                  <div class="flex items-center text-accent font-semibold">
+                    <span>Top 10 in Hackathons</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Public Speaking -->
+            <a href="publicpg/About.html" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-primary/80 p-1 transform transition-all duration-500 hover:scale-105 hover:rotate-1">
+              <div class="relative h-full bg-secondary/90 backdrop-blur-sm rounded-3xl p-8">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-pink-500/30 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="relative z-10">
+                  <!-- Image for Public Speaking -->
+                  <div class="w-full h-40 mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-pink-100 to-purple-50 flex items-center justify-center">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23fef3f3' width='400' height='300'/%3E%3Cg fill='%23d4af37' opacity='0.2'%3E%3Cellipse cx='200' cy='200' rx='150' ry='80'/%3E%3Ccircle cx='120' cy='100' r='30'/%3E%3Ccircle cx='200' cy='80' r='35'/%3E%3Ccircle cx='280' cy='100' r='30'/%3E%3C/g%3E%3Ctext x='200' y='160' font-family='Arial' font-size='60' fill='%23d4af37' text-anchor='middle' font-weight='bold'%3E🎤%3C/text%3E%3C/svg%3E" alt="Public Speaking" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                  </div>
+                  
+                  <h3 class="text-2xl font-bold mb-4 text-accent group-hover:text-accentlight transition-colors">
+                    Public Speaking
+                  </h3>
+                  
+                  <p class="text-textdark mb-6 leading-relaxed">
+                    Inspiring audiences through engaging presentations on technology, innovation, and career development. Delivered sessions to hundreds of students.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-red-500/20 border border-red-500/30 rounded-full text-sm text-red-700 font-semibold">Tech Talks</span>
+                    <span class="px-3 py-1 bg-purple-500/20 border border-purple-500/30 rounded-full text-sm text-purple-700 font-semibold">Workshops</span>
+                    <span class="px-3 py-1 bg-pink-500/20 border border-pink-500/30 rounded-full text-sm text-pink-700 font-semibold">Career Guidance</span>
+                  </div>
+                  
+                  <div class="flex items-center text-accent font-semibold">
+                    <span>12+ Speaking Sessions</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- Stats Banner -->
+          <div class="mt-16 max-w-5xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div class="text-center">
+                <div class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-accentlight mb-2">90+</div>
+                <div class="text-textdark text-sm md:text-base font-semibold">Projects Completed</div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-accentlight mb-2">300+</div>
+                <div class="text-textdark text-sm md:text-base font-semibold">Students Mentored</div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-accentlight mb-2">12+</div>
+                <div class="text-textdark text-sm md:text-base font-semibold">Speaking Sessions</div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-accentlight mb-2">100%</div>
+                <div class="text-textdark text-sm md:text-base font-semibold">Client Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <hr class="border-t border-white/20 w-4/5 mx-auto animate-pulse-slow" />
+      
+      <!-- Professional Experience Section -->
+      <section class="relative z-10 py-10 md:py-16">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple-600">Professional Experience</h2>
+          
+          <div class="max-w-4xl mx-auto">
+            <div class="space-y-6">
+              <!-- DRDO Internship - Clickable -->
+              <div class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/drdo-internship.html" class="block relative pl-8 border-l-2 border-accent/50 group">
+                  <div class="absolute -left-2 top-0 w-4 h-4 bg-accent rounded-full group-hover:scale-125 transition-transform duration-300"></div>
+                  <div class="bg-gradient-to-r from-secondary to-primary p-6 rounded-lg border border-accent/30 group-hover:border-accent/60 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="flex items-start space-x-4 flex-1">
+                        <div class="flex-shrink-0">
+                          <img src="publicimg/DRDO LOGO.jpg" alt="DRDO Logo" class="w-12 h-12 rounded-lg object-contain bg-white/10 p-1">
+                        </div>
+                        <div class="flex-1">
+                          <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                            <h3 class="text-xl font-semibold text-accent group-hover:text-accentlight transition-colors">Project Intern</h3>
+                            <span class="text-sm text-gray-400">June 2025 - July 2025</span>
+                          </div>
+                          <h4 class="text-lg text-accentlight mb-2">Defence Research and Development Organisation (DRDO)</h4>
+                          <p class="text-gray-300">Worked on advanced CycleGAN model for image generation and research applications. Contributed to cutting-edge defense technology research projects.</p>
+                        </div>
+                      </div>
+                      <div class="flex-shrink-0 ml-4">
+                        <i class="fas fa-arrow-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Panaah Internship - Clickable -->
+              <div class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/panaah-internship.html" class="block relative pl-8 border-l-2 border-accent/50 group">
+                  <div class="absolute -left-2 top-0 w-4 h-4 bg-accent rounded-full group-hover:scale-125 transition-transform duration-300"></div>
+                  <div class="bg-gradient-to-r from-secondary to-primary p-6 rounded-lg border border-accent/30 group-hover:border-accent/60 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="flex items-start space-x-4 flex-1">
+                        <div class="flex-shrink-0">
+                          <img src="publicimg/panaah logo.jpg" alt="Panaah Logo" class="w-12 h-12 rounded-lg object-contain bg-white/10 p-1">
+                        </div>
+                        <div class="flex-1">
+                          <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                            <h3 class="text-xl font-semibold text-accent group-hover:text-accentlight transition-colors">Founder's Office Intern</h3>
+                            <span class="text-sm text-gray-400">January 2025 - April 2025</span>
+                          </div>
+                          <h4 class="text-lg text-accentlight mb-2">Panaah</h4>
+                          <p class="text-gray-300">Cross-functional project coordination and business development support. Worked directly with leadership team on strategic initiatives.</p>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="flex-shrink-0 ml-4">
+                        <i class="fas fa-arrow-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Código Maestro Leadership - Clickable -->
+              <div class="transform transition-all duration-300 hover:scale-105">
+                <a href="https://codigomaestro.vercel.app/" target="_blank" class="block relative pl-8 border-l-2 border-accent/50 group">
+                  <div class="absolute -left-2 top-0 w-4 h-4 bg-accent rounded-full group-hover:scale-125 transition-transform duration-300"></div>
+                  <div class="bg-gradient-to-r from-secondary to-primary p-6 rounded-lg border border-accent/30 group-hover:border-accent/60 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="flex items-start space-x-4 flex-1">
+                        <div class="flex-shrink-0">
+                          <img src="publicimg/CM_LOGO_2.0.png" alt="Código Maestro Logo" class="w-12 h-12 rounded-lg object-contain bg-white/10 p-1">
+                        </div>
+                        <div class="flex-1">
+                          <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                            <h3 class="text-xl font-semibold text-accent group-hover:text-accentlight transition-colors">Founder & Team Lead</h3>
+                            <span class="text-sm text-gray-400">April 2024 - Present</span>
+                          </div>
+                          <h4 class="text-lg text-accentlight mb-2">Código Maestro</h4>
+                          <p class="text-gray-300">Leading a professional development team specializing in innovative web solutions, data science projects, and technology consulting. Responsible for project architecture, team coordination, and strategic client partnerships.</p>
+                        </div>
+                      </div>
+                      <div class="flex-shrink-0 ml-4">
+                        <i class="fas fa-arrow-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-t border-white/20 w-4/5 mx-auto animate-pulse-slow" />
+
+      <!-- Public Speaking & Mentorship Section -->
+      <section class="relative z-10 py-10 md:py-16">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple-600">Public Speaking & Mentorship</h2>
+          
+          <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- Public Speaking -->
+              <div class="bg-gradient-to-r from-secondary to-primary p-6 rounded-lg border border-accent/30 transform transition-all duration-300 hover:scale-105">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-microphone text-white text-xl"></i>
+                  </div>
+                  <h3 class="text-2xl font-semibold text-accent">Public Speaker</h3>
+                </div>
+                <p class="text-gray-300 mb-4">
+                  Passionate about sharing knowledge and inspiring others through engaging presentations on technology, 
+                  career development, and personal growth. Delivered talks at various events and platforms.
+                </p>
+                <div class="space-y-2">
+                  <div class="flex items-center text-accentlight">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Technology & Innovation Sessions</span>
+                  </div>
+                  <div class="flex items-center text-accentlight">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Career Guidance Workshops</span>
+                  </div>
+                  <div class="flex items-center text-accentlight">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Personal Development Talks</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mentorship -->
+              <div class="bg-gradient-to-r from-secondary to-primary p-6 rounded-lg border border-accent/30 transform transition-all duration-300 hover:scale-105">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-blue-600 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-users-cog text-white text-xl"></i>
+                  </div>
+                  <h3 class="text-2xl font-semibold text-accent">Student Mentor</h3>
+                </div>
+                <p class="text-gray-300 mb-4">
+                  Mentored 300+ students in their personal and professional growth journey, providing guidance on 
+                  career paths, skill development, and profile enhancement strategies.
+                </p>
+                <div class="space-y-2">
+                  <div class="flex items-center text-accentlight">
+                    <i class="fas fa-chart-line mr-2"></i>
+                    <span><strong>300+</strong> Students Mentored</span>
+                  </div>
+                  <div class="flex items-center text-accentlight">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    <span>Personal Growth Sessions</span>
+                  </div>
+                  <div class="flex items-center text-accentlight">
+                    <i class="fas fa-briefcase mr-2"></i>
+                    <span>Profile Enhancement Guidance</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Combined Impact -->
+            <div class="mt-8 bg-gradient-to-r from-accent/20 to-purple-600/20 border-l-4 border-accent p-6 rounded-lg">
+              <h3 class="text-xl font-semibold text-accentlight mb-4 flex items-center">
+                <i class="fas fa-heart mr-2"></i>Making a Difference
+              </h3>
+              <p class="text-gray-300 mb-4">
+                Through speaking engagements and mentorship programs, I've had the privilege of impacting hundreds of 
+                students' lives by sharing knowledge, providing guidance, and helping them unlock their potential in 
+                technology and personal development.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-accent">300+</div>
+                  <div class="text-sm text-gray-400">Students Mentored</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-accent">50+</div>
+                  <div class="text-sm text-gray-400">Speaking Sessions</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-accent">100%</div>
+                  <div class="text-sm text-gray-400">Positive Impact</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <hr class="border-t border-white/20 w-4/5 mx-auto animate-pulse-slow" />
+      
+      <!-- Featured Projects Section -->
+      <section class="relative z-10 py-10 md:py-16">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple-600">Featured Projects</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- SmartSoil Project -->
+            <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+              <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="relative z-10">
+                  <div class="w-full h-48 overflow-hidden">
+                    <img src="publicimg/projects/sms.jpg" alt="SmartSoil Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                  </div>
+                  <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-3 text-accent">SmartSoil</h3>
+                    <p class="text-gray-300 mb-4">AI-powered platform for soil health analysis using satellite data and machine learning. Provides fertility insights and crop recommendations.</p>
+                    <a href="https://soils.vercel.app/" target="_blank" class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                      View Project <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CivicSync Project -->
+            <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+              <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="relative z-10">
+                  <div class="w-full h-48 overflow-hidden">
+                    <img src="publicimg/projects/cs.jpg" alt="CivicSync Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                  </div>
+                  <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-3 text-accent">CivicSync</h3>
+                    <p class="text-gray-300 mb-4">Complaint management system for civic issues. Streamlines reporting and resolving problems like potholes and infrastructure issues.</p>
+                    <a href="https://civicsync.vercel.app/" target="_blank"  class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                      View Project <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Serenity Project -->
+            <div class="group relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary to-primary p-1 transform transition-all duration-300 hover:scale-105">
+              <div class="relative h-full bg-secondary rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="relative z-10">
+                  <div class="w-full h-48 overflow-hidden">
+                    <img src="publicimg/projects/ss.jpg" alt="Serenity Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                  </div>
+                  <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-3 text-accent">Serenity</h3>
+                    <p class="text-gray-300 mb-4">Digital mental wellness platform with AI-driven interactions, facial analysis, and personalized mindfulness recommendations for mental relaxation.</p>
+                    <a href="https://serenitycm.vercel.app/" target="_blank" class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                      View Project <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-center mt-10">
+            <a href="publicpg/Projects.html" class="inline-flex items-center px-6 py-3 bg-secondary hover:bg-secondary/60 border-2 border-accent rounded-lg transition-all duration-300 group">
+              <span class="mr-2">View All Projects</span>
+              <i class="fas fa-arrow-right transform transition-transform group-hover:translate-x-1"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+      
+      <hr class="border-t border-white/20 w-4/5 mx-auto animate-pulse-slow" />
+      
+      <!-- Achievements Section -->
+      <section class="relative z-10 py-10 md:py-16">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple-600">Key Achievements</h2>
+          
+          <div class="max-w-4xl mx-auto">
+            <ul class="space-y-3">
+              <!-- Productathon IIT Roorkee Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/productathon-iit-roorkee-2026.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-trophy text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">All India Rank 1 - Productathon</h3>
+                      <p class="text-gray-300 text-sm">E-Summit IIT Roorkee 2026 - National winner among teams from IITs, NITs, and top universities</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- EvolvX Projectathon Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/evolvx-projectathon.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-trophy text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">Top 15 Finalist (India) – EvolvX Projectathon</h3>
+                      <p class="text-gray-300 text-sm">MNIT Jaipur 2025 - Selected among top innovators nationwide</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Top 10 ODOO Hackathon Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/odoo-nmit-hackathon.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-trophy text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">Top 10 Out of 15000+ Developers</h3>
+                      <p class="text-gray-300 text-sm">ODOO xNMIT Hackathon Bangalore - Outstanding performance among thousands</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Microsoft Innovate Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/microsoft-innovate-2025.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-microsoft text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">Microsoft Innovate Top 10</h3>
+                      <p class="text-gray-300 text-sm">Selected among top 10 nationwide for innovative project solutions and technical excellence</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- GSSoC 25 Mentor Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/gssoc-mentor.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-github text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">GSSoC 25 Mentor</h3>
+                      <p class="text-gray-300 text-sm">Mentoring students in open source contributions and guiding project development</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- LTS Leadership Training Service - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/lts-leadership.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-medal text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">LTS Leadership Training Service</h3>
+                      <p class="text-gray-300 text-sm">5-year leadership development program (2014-2019) focused on team management and organizational skills</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Batch Representative Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/batch-representative.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-users text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">Batch Representative</h3>
+                      <p class="text-gray-300 text-sm">Leading and representing my college batch with dedication and commitment</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Campus Ambassador Achievement - Clickable -->
+              <li class="transform transition-all duration-300 hover:scale-105">
+                <a href="blogs/campus-ambassador.html" class="block p-4 bg-gradient-to-r from-secondary to-primary rounded-lg border border-accent/30 hover:border-accent/60 transition-all duration-300 group">
+                  <div class="flex items-center space-x-4">
+                    <div class="flex-shrink-0">
+                      <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-violet-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-bullhorn text-white text-xl"></i>
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-accent group-hover:text-accentlight transition-colors">Campus Ambassador</h3>
+                      <p class="text-gray-300 text-sm">Rendezvous IIT Delhi, Unstop, GSSoC 24 & More - Building bridges between organizations and students</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-chevron-right text-accent group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      
+      <hr class="border-t border-white/20 w-4/5 mx-auto animate-pulse-slow" />
+      
+      <!-- Recommendations Section -->
+      <section class="relative z-10 py-10 md:py-16">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple-600">
+            <i class="fas fa-star mr-2"></i>Professional Recommendations
+          </h2>
+          
+          <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Recommendation 1: Abhay Agrahari -->
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 rounded-xl border border-accent/30 transform transition-all duration-300 hover:scale-105 hover:border-accent/60">
+              <div class="flex items-start mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                  AA
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-accent">Abhay Agrahari</h3>
+                  <p class="text-sm text-gray-400">Senior Software Engineer</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 text-sm italic">
+                "Shashwat demonstrates exceptional technical skills and a strong work ethic. His ability to tackle complex problems with innovative solutions is truly impressive. A valuable asset to any team."
+              </p>
+            </div>
+
+            <!-- Recommendation 2: Akhil Kumar -->
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 rounded-xl border border-accent/30 transform transition-all duration-300 hover:scale-105 hover:border-accent/60">
+              <div class="flex items-start mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                  AK
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-accent">Akhil Kumar</h3>
+                  <p class="text-sm text-gray-400">Lead Developer & Project Manager</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 text-sm italic">
+                "Working with Shashwat has been a great experience. His dedication to delivering high-quality code and his collaborative approach make him an excellent developer and team player."
+              </p>
+            </div>
+
+            <!-- Recommendation 3: Academic Hub -->
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 rounded-xl border border-accent/30 transform transition-all duration-300 hover:scale-105 hover:border-accent/60">
+              <div class="flex items-start mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-accent">Academic Hub</h3>
+                  <p class="text-sm text-gray-400">Educational Platform</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 text-sm italic">
+                "Shashwat's mentorship skills and technical knowledge have positively impacted hundreds of students. His passion for teaching and helping others grow is truly commendable."
+              </p>
+            </div>
+
+            <!-- Recommendation 4: Vivek Kumar -->
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 rounded-xl border border-accent/30 transform transition-all duration-300 hover:scale-105 hover:border-accent/60">
+              <div class="flex items-start mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                  VK
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-accent">Vivek Kumar</h3>
+                  <p class="text-sm text-gray-400">Tech Lead & Software Architect</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 text-sm italic">
+                "Shashwat's technical expertise in full-stack development is outstanding. His ability to architect scalable solutions and lead projects efficiently makes him a standout developer."
+              </p>
+            </div>
+
+            <!-- Recommendation 5: Goldy -->
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 rounded-xl border border-accent/30 transform transition-all duration-300 hover:scale-105 hover:border-accent/60">
+              <div class="flex items-start mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                  G
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-accent">Goldy</h3>
+                  <p class="text-sm text-gray-400">Technical Mentor & Industry Expert</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-300 text-sm italic">
+                "I've had the pleasure of mentoring Shashwat, and his growth trajectory is remarkable. His eagerness to learn, combined with strong fundamentals, sets him apart from his peers."
+              </p>
+            </div>
+
+            <!-- View More Button -->
+            <div class="col-span-full flex justify-center mt-6">
+              <a href="publicpg/Certifications.html" class="inline-flex items-center px-8 py-3 bg-gradient-to-r from-accent to-accentlight text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-accent/30 transition-all duration-300 hover:scale-105">
+                <i class="fas fa-certificate mr-2"></i>
+                View All Certifications & Recommendations
+                <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      
+    </main>
+    
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <script>
+      var typed = new Typed("#element", {
+        strings: [
+          "Web Developer.",
+          " Python Developer.",
+          " DataBase Developer.",
+          " C++ Developer.",
+          " Java Developer.",
+          " in short",
+          " Software Developer.",
+        ],
+        typeSpeed: 50,
+      });
+      
+      // Create animated particles
+      document.addEventListener('DOMContentLoaded', function() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+          createParticle(particlesContainer);
+        }
+        
+        // Initialize skill progress circles
+        initProjectCards();
+        
+        // Show welcome modal (after a delay)
+        setTimeout(() => {
+          // Check if user has dismissed the modal before
+          if (!localStorage.getItem('welcomeModalDismissed')) {
+            document.getElementById('welcomeModal').classList.add('show');
+          }
+        }, 2000);
+        
+        // Modal close button
+        document.getElementById('closeModal').addEventListener('click', () => {
+          document.getElementById('welcomeModal').classList.remove('show');
+        });
+        
+        // Continue button
+        document.getElementById('continueButton').addEventListener('click', () => {
+          document.getElementById('welcomeModal').classList.remove('show');
+        });
+        
+        // Don't show again button
+        document.getElementById('dontShowAgain').addEventListener('click', () => {
+          localStorage.setItem('welcomeModalDismissed', 'true');
+          document.getElementById('welcomeModal').classList.remove('show');
+        });
+      });
+      
+      function createParticle(container) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size
+        const size = Math.random() * 4 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100 + 100;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        
+        // Random animation duration and delay
+        const duration = Math.random() * 20 + 10;
+        const delay = Math.random() * 5;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(particle);
+      }
+      
+      // Initialize 3D effect for project cards
+      function initProjectCards() {
+        const cards = document.querySelectorAll('.project-card');
+        
+        cards.forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+          });
+          
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+          });
+        });
+      }
+    </script>
+    
+    <!-- Chatbase Chat Widget -->
+    <script>
+      (function(){
+        if(!window.chatbase||window.chatbase("getState")!=="initialized"){
+          window.chatbase=(...arguments)=>{
+            if(!window.chatbase.q){
+              window.chatbase.q=[]
+            }
+            window.chatbase.q.push(arguments)
+          };
+          window.chatbase=new Proxy(window.chatbase,{
+            get(target,prop){
+              if(prop==="q"){
+                return target.q
+              }
+              return(...args)=>target(prop,...args)
+            }
+          })
+        }
+        const onLoad=function(){
+          const script=document.createElement("script");
+          script.src="https://www.chatbase.co/embed.min.js";
+          script.id="XREvZ_XjqkzjK8QAdLvCI";
+          script.domain="www.chatbase.co";
+          document.body.appendChild(script)
+        };
+        if(document.readyState==="complete"){
+          onLoad()
+        }else{
+          window.addEventListener("load",onLoad)
+        }
+      })();
+    </script>
+    
+    <style>
+      /* Custom styling for the chat widget */
+      .chatbase-bubble {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, rgb(170, 107, 228), rgb(146, 76, 209));
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      
+      .chatbase-bubble:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+      
+      .chatbase-bubble img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+      }
+    </style>
+  </body>
+</html>

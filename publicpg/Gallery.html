@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Photo Gallery | Shashwat Ranjan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, rgb(0, 0, 33) 0%, rgb(18, 18, 62) 100%);
+        min-height: 100vh;
+      }
+      
+      /* Gallery Image Hover Effects */
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+      
+      .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(170, 107, 228, 0.3);
+      }
+      
+      .gallery-item img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+      
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+      
+      .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        padding: 20px;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+      }
+      
+      .gallery-item:hover .gallery-overlay {
+        transform: translateY(0);
+      }
+      
+      /* Responsive Gallery */
+      @media (max-width: 768px) {
+        .gallery-item img {
+          height: 250px;
+        }
+        
+        .gallery-overlay {
+          transform: translateY(0);
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+          padding: 15px;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .gallery-item img {
+          height: 200px;
+        }
+      }
+      
+      /* Lightbox */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .lightbox.active {
+        display: flex;
+      }
+      
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90vh;
+        border-radius: 12px;
+        box-shadow: 0 0 50px rgba(170, 107, 228, 0.5);
+      }
+      
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 36px;
+        color: white;
+        cursor: pointer;
+        z-index: 10000;
+        background: rgba(0, 0, 0, 0.5);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      @media (max-width: 768px) {
+        .lightbox img {
+          max-width: 95%;
+        }
+        
+        .lightbox-close {
+          top: 10px;
+          right: 10px;
+          font-size: 30px;
+          width: 40px;
+          height: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-16">
+      <div class="container mx-auto px-4 max-w-7xl">
+        <!-- Header -->
+        <div class="text-center mb-12 px-4">
+          <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-accent to-purple-600 bg-clip-text text-transparent">
+            Photo Gallery
+          </h1>
+          <p class="text-gray-300 text-base md:text-lg">
+            Capturing moments from my journey as a developer and leader
+          </p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          
+          <!-- Photo 1: DRDO Internship -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/drdo1.jpg')">
+            <img src="../publicimg/drdo1.jpg" alt="DRDO Internship" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">DRDO Research Experience</h3>
+              <p class="text-gray-300 text-sm">Working on cutting-edge research projects at DRDO Jodhpur</p>
+            </div>
+          </div>
+
+          <!-- Photo 2: DRDO Team -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/drdo2.jpg')">
+            <img src="../publicimg/drdo2.jpg" alt="DRDO Team" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">DRDO Team Collaboration</h3>
+              <p class="text-gray-300 text-sm">Collaborating with brilliant minds at DRDO facilities</p>
+            </div>
+          </div>
+
+          <!-- Photo 3: LTS Leadership 1 -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/lts1.jpg')">
+            <img src="../publicimg/lts1.jpg" alt="LTS Leadership" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">LTS Leadership Training</h3>
+              <p class="text-gray-300 text-sm">Developing leadership skills through the 5-year LTS program</p>
+            </div>
+          </div>
+
+          <!-- Photo 4: LTS Community Service -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/lts2.jpg')">
+            <img src="../publicimg/lts2.jpg" alt="LTS Community Service" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">Blanket Distribution Camp</h3>
+              <p class="text-gray-300 text-sm">Giving back to the community during winter relief campaigns</p>
+            </div>
+          </div>
+
+          <!-- Photo 5: LTS Activities -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/lts3.jpg')">
+            <img src="../publicimg/lts3.jpg" alt="LTS Activities" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">LTS Team Building</h3>
+              <p class="text-gray-300 text-sm">Participating in leadership development activities</p>
+            </div>
+          </div>
+
+          <!-- Photo 6: LTS Events -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/lts4.jpg')">
+            <img src="../publicimg/lts4.jpg" alt="LTS Events" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">LTS Community Engagement</h3>
+              <p class="text-gray-300 text-sm">Leading social service initiatives and community programs</p>
+            </div>
+          </div>
+
+          <!-- Photo 7: Tree Planting Campaign -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/lts5.jpg')">
+            <img src="../publicimg/lts5.jpg" alt="Tree Planting" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">5000 Trees Planting Campaign</h3>
+              <p class="text-gray-300 text-sm">Contributing to environmental sustainability through large-scale tree planting</p>
+            </div>
+          </div>
+
+          <!-- Photo 8: GSSoC Mentor -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../publicimg/gssoc1.jpg')">
+            <img src="../publicimg/gssoc1.jpg" alt="GSSoC Mentorship" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">GSSoC'25 Mentor</h3>
+              <p class="text-gray-300 text-sm">Mentoring the next generation of open source contributors</p>
+            </div>
+          </div>
+
+          <!-- Photo 9: IIT Roorkee Productathon 1 -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../blogs/images/roorkee1.png')">
+            <img src="../blogs/images/roorkee1.png" alt="IIT Roorkee Productathon 1" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">AIR 1 - Productathon 2026</h3>
+              <p class="text-gray-300 text-sm">E-Summit IIT Roorkee winning moment with Team Código Maestro</p>
+            </div>
+          </div>
+
+          <!-- Photo 10: IIT Roorkee Productathon 2 -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../blogs/images/roorkee2.JPEG')">
+            <img src="../blogs/images/roorkee2.JPEG" alt="IIT Roorkee Productathon 2" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">National Rank 1 Showcase</h3>
+              <p class="text-gray-300 text-sm">Presenting under intense national-level competition</p>
+            </div>
+          </div>
+
+          <!-- Photo 11: IIT Roorkee Productathon 3 -->
+          <div class="gallery-item cursor-pointer" onclick="openLightbox('../blogs/images/roorkee3.JPEG')">
+            <img src="../blogs/images/roorkee3.JPEG" alt="IIT Roorkee Productathon 3" loading="lazy" decoding="async" />
+            <div class="gallery-overlay">
+              <h3 class="text-white font-semibold text-lg mb-1">Team Código Maestro</h3>
+              <p class="text-gray-300 text-sm">Celebrating All India Rank 1 at Productathon</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <span class="lightbox-close">&times;</span>
+      <img id="lightbox-img" src="" alt="Lightbox Image" />
+    </div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <!-- Scripts -->
+    <script src="../components.js"></script>
+    <script>
+      function openLightbox(imageSrc) {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        lightboxImg.src = imageSrc;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeLightbox();
+        }
+      });
+    </script>
+  </body>
+</html>

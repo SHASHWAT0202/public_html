@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Representative | Shashwat Ranjan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body class="bg-gradient-to-br from-primary via-secondary to-accent text-white font-poppins overflow-x-hidden">
+    <!-- Fixed animated background -->
+    <div class="fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent"></div>
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-accent to-accentlight blur-3xl animate-float"></div>
+        <div class="absolute top-3/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-accentlight to-accent blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-gradient-to-r from-accent to-secondary blur-2xl animate-pulse-slow"></div>
+      </div>
+    </div>
+
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main class="min-h-screen pt-20 pb-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            
+            <!-- Back Button -->
+            <div class="mb-8">
+                <a href="../index.html" class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Portfolio
+                </a>
+            </div>
+
+            <!-- Header Section -->
+            <div class="text-center mb-12">
+                <div class="w-24 h-24 mx-auto mb-6 bg-indigo-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-users text-4xl text-white"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-accentlight via-accent to-accentlight animate-pulse-slow">
+                    Batch Representative
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Leading and representing my college batch with dedication and commitment at Bennett University
+                </p>
+            </div>
+
+            <!-- Blog Content -->
+            <div class="bg-[rgba(255,255,255,0.05)] backdrop-blur-lg rounded-xl p-8 border border-white/10 shadow-2xl">
+                
+                <!-- Representative Overview -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">Representative Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Institution</h3>
+                            <p class="text-gray-300">Bennett University</p>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Role</h3>
+                            <p class="text-gray-300">Batch Representative</p>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Focus</h3>
+                            <p class="text-gray-300">Student Leadership & Coordination</p>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">Duration</h3>
+                            <p class="text-gray-300">Ongoing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Experience -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">Leadership Experience</h2>
+                    <div class="bg-secondary/30 p-6 rounded-lg border-l-4 border-indigo-500">
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Serving as the Batch Representative has been a privilege and responsibility that allowed me to bridge the gap between students and faculty while fostering a collaborative and supportive academic environment for my entire batch.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            Through effective communication, event coordination, and student advocacy, I have successfully represented my batch's interests and contributed to creating a positive academic experience for all students.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Key Responsibilities -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">Key Responsibilities</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">
+                                <i class="fas fa-bullhorn mr-2"></i>Student Advocacy
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Representing student concerns to faculty</li>
+                                <li>• Facilitating feedback sessions</li>
+                                <li>• Resolving academic issues</li>
+                            </ul>
+                        </div>
+                        <div class="bg-secondary/50 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">
+                                <i class="fas fa-calendar-alt mr-2"></i>Event Coordination
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• Organizing batch meetings</li>
+                                <li>• Coordinating academic events</li>
+                                <li>• Managing extracurricular activities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Images Section -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">📸 Representative Journey</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Batch Meeting -->
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                            <img src="images/batch1.jpg" alt="Batch Meeting" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 text-white">
+                                    <h3 class="text-lg font-semibold">Batch Meetings</h3>
+                                    <p class="text-sm opacity-90">Student meetings and discussions</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Faculty Interaction -->
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                            <img src="images/BATCH2.jpg" alt="Faculty Interaction" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 text-white">
+                                    <h3 class="text-lg font-semibold">Faculty Interaction</h3>
+                                    <p class="text-sm opacity-90">Student-faculty coordination sessions</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Academic Events -->
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                            <img src="images/BATCH3.jpg" alt="Academic Events" class="w-full h-64 object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="absolute bottom-4 left-4 text-white">
+                                    <h3 class="text-lg font-semibold">Academic Events</h3>
+                                    <p class="text-sm opacity-90">University events and ceremonies</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-4 text-center italic">
+                        Capturing moments from batch representative activities and university events
+                    </p>
+                </div>
+
+                <!-- Special Thanks -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4">🙏 Special Thanks</h2>
+                    <div class="bg-secondary/30 p-6 rounded-lg">
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            My journey as Batch Representative has been enriched by the incredible support and guidance from the dedicated faculty and leadership at Bennett University. Their mentorship and trust have been instrumental in helping me serve my batch effectively.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-primary/50 p-4 rounded-lg">
+                                <h4 class="text-accentlight font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-chalkboard-teacher mr-2"></i>
+                                    Faculty Mentorship
+                                </h4>
+                                <div class="space-y-1 text-gray-300 text-sm">
+                                    <p><strong>Akhil Kumar Sir</strong> - Mentor and academic guidance</p>
+                                </div>
+                            </div>
+                            <div class="bg-primary/50 p-4 rounded-lg">
+                                <h4 class="text-accentlight font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-university mr-2"></i>
+                                    Academic Leadership
+                                </h4>
+                                <div class="space-y-1 text-gray-300 text-sm">
+                                    <p><strong>Prof. Dr. Abhay Bansal</strong> - Dean of Bennett Computer Science Department</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-accent/10 rounded-lg border border-accent/30">
+                            <p class="text-gray-300 text-sm italic text-center">
+                                Grateful to Bennett University for providing the platform to develop leadership skills and serve the student community with excellence and dedication.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center pt-8 border-t border-accent/30">
+                    <a href="../index.html" class="inline-flex items-center px-6 py-3 bg-accent hover:bg-accent/80 rounded-lg transition-colors">
+                        <i class="fas fa-home mr-2"></i>
+                        Return to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    <script src="../components.js"></script>
+</body>
+</html>

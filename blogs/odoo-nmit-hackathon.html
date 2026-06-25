@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo x NMIT Hackathon 2025 - Team Código Maestro | Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(0, 0, 33)',
+              secondary: 'rgb(18, 18, 62)',
+              accent: 'rgb(170, 107, 228)',
+              accentlight: 'rgb(192, 144, 237)'
+            },
+            animation: {
+              'float': 'float 4s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body class="bg-gradient-to-br from-primary via-secondary to-accent text-white font-poppins overflow-x-hidden">
+    <!-- Fixed animated background -->
+    <div class="fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent"></div>
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-accent to-accentlight blur-3xl animate-float"></div>
+        <div class="absolute top-3/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-accentlight to-accent blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full bg-gradient-to-r from-accent to-secondary blur-2xl animate-pulse-slow"></div>
+      </div>
+    </div>
+
+    <!-- Navbar placeholder -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main class="min-h-screen pt-20 pb-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            
+            <!-- Back Button -->
+            <div class="mb-8">
+                <a href="../index.html" class="inline-flex items-center text-accentlight hover:text-accent transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Portfolio
+                </a>
+            </div>
+
+            <!-- Header Section -->
+            <div class="text-center mb-12">
+                <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-trophy text-4xl text-white"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-accentlight via-accent to-accentlight animate-pulse-slow">
+                    💡 Our Odoo x NMIT Hackathon 2025 Journey
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Team Código Maestro – Bennett University | Top 10 All India Achievement
+                </p>
+                
+                <!-- Achievement Badge -->
+                <div class="mt-8 inline-block">
+                    <div class="bg-gradient-to-r from-yellow-400/20 to-yellow-600/20 rounded-xl p-6 border border-yellow-400/30">
+                        <div class="flex items-center justify-center space-x-3">
+                            <i class="fas fa-trophy text-3xl text-yellow-400"></i>
+                            <div class="text-left">
+                                <p class="text-lg font-bold text-yellow-400">🏆 Rank 10th All India</p>
+                                <p class="text-sm text-gray-300">Out of 15,000+ developers & 3,800+ teams</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Content -->
+            <div class="bg-[rgba(255,255,255,0.05)] backdrop-blur-lg rounded-xl p-8 border border-white/10 shadow-2xl">
+                
+                <!-- Introduction -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-flag mr-3"></i>Introduction
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Our journey to the <strong class="text-accentlight">Odoo x NMIT Hackathon 2025</strong> began with a mail from the Placement and Corporate Relations (PLACOM) Team, Bennett University, on <strong>19 August 2025</strong>.
+                    </p>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Seizing the opportunity, our team lead <strong class="text-accentlight">Shashwat Ranjan</strong> registered <strong>Team Código Maestro</strong>, setting in motion an unforgettable adventure that tested our creativity, endurance, and collaboration on a national stage.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        The hackathon was organized in two phases — an <strong class="text-accentlight">online virtual round</strong> and an <strong class="text-accentlight">on-site grand finale</strong> at Nitte Meenakshi Institute of Technology (NMIT), Bengaluru.
+                    </p>
+                    
+                    <!-- Campus Image -->
+                    <div class="bg-secondary/50 rounded-lg overflow-hidden border border-accent/30 my-6">
+                        <img src="images/odoo1.jpg" alt="NMIT Campus" class="w-full h-80 object-cover">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-300 italic">📸 The NMIT Campus — where creativity met competition</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Virtual Round -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-laptop-code mr-3"></i>Virtual Round – 6 September 2025
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        A surprise problem statement dropped at <strong class="text-accentlight">8:00 AM</strong>, kicking off a <strong>9-hour sprint</strong> to build a working prototype and push it to GitHub before <strong>5:00 PM</strong>.
+                    </p>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Teams also submitted a video presentation between <strong>5:00 and 6:30 PM</strong>, explaining their concept and workflow.
+                    </p>
+                    
+                    <!-- Statistics -->
+                    <div class="bg-secondary/30 rounded-lg p-6 mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-3xl font-bold text-accent">15,000+</div>
+                                <div class="text-gray-300">Developers</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-accent">3,800+</div>
+                                <div class="text-gray-300">Teams</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-accent">105</div>
+                                <div class="text-gray-300">Finalists</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 leading-relaxed">
+                        When results were announced on <strong class="text-accentlight">11 September 2025</strong>, <strong>Team Código Maestro</strong> proudly emerged among the <strong class="text-accentlight">Top 105 teams in India</strong>, securing a ticket to the on-site finale.
+                    </p>
+                    
+                    <!-- Virtual Round Image -->
+                    <div class="bg-secondary/50 rounded-lg overflow-hidden border border-accent/30 my-6">
+                        <img src="images/odoo2.jpg" alt="Virtual Round" class="w-full h-80 object-cover">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-300 italic">📸 The virtual round — collaboration, coordination, and code in perfect sync</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grand Finale -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-trophy mr-3"></i>Grand Finale – NMIT Bengaluru (20–21 September 2025)
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Over <strong class="text-accentlight">400+ finalists</strong> assembled at NMIT for an electrifying <strong>48-hour hackathon</strong>. The DataWiz Club of NMIT ensured flawless logistics, mentorship, and hospitality throughout.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        At <strong>10:00 AM</strong>, the final challenge was revealed:
+                    </p>
+                    
+                    <div class="bg-gradient-to-r from-accent/20 to-accentlight/20 rounded-lg p-6 border-l-4 border-accent mb-6">
+                        <p class="text-lg italic text-accentlight font-medium">
+                            "Build an accounting system with interlinked databases that are secure, scalable, bug-protected, and optimized for fast loading."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Our Approach -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-cogs mr-3"></i>Our Approach
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Our solution combined security, scalability, and speed, built collaboratively across backend, frontend, and optimization layers.
+                    </p>
+                    
+                    <h3 class="text-xl font-semibold text-accentlight mb-4">Key Implementations:</h3>
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-secondary/30 rounded-lg p-4 flex items-start">
+                            <i class="fas fa-shield-alt text-accent mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-accentlight">🔒 SQL Injection Prevention</h4>
+                                <p class="text-gray-300">Database-level defense mechanisms</p>
+                            </div>
+                        </div>
+                        <div class="bg-secondary/30 rounded-lg p-4 flex items-start">
+                            <i class="fas fa-expand-arrows-alt text-accent mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-accentlight">⚡ Scalable Architecture</h4>
+                                <p class="text-gray-300">Support for expanding datasets</p>
+                            </div>
+                        </div>
+                        <div class="bg-secondary/30 rounded-lg p-4 flex items-start">
+                            <i class="fas fa-bolt text-accent mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-accentlight">🌀 Lazy Loading Mechanisms</h4>
+                                <p class="text-gray-300">Enhanced UI responsiveness</p>
+                            </div>
+                        </div>
+                        <div class="bg-secondary/30 rounded-lg p-4 flex items-start">
+                            <i class="fas fa-brain text-accent mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-accentlight">🧠 Dynamic Error Protection & Analytics</h4>
+                                <p class="text-gray-300">Real-time efficiency insights</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-accentlight mb-4">Evaluation Timeline:</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center bg-secondary/30 rounded-lg p-3">
+                            <i class="fas fa-clock text-accent mr-3"></i>
+                            <span class="font-semibold text-accentlight mr-3">1:00 PM (Day 1)</span>
+                            <span class="text-gray-300">Initial presentation and concept review</span>
+                        </div>
+                        <div class="flex items-center bg-secondary/30 rounded-lg p-3">
+                            <i class="fas fa-clock text-accent mr-3"></i>
+                            <span class="font-semibold text-accentlight mr-3">9:00 PM (Day 1)</span>
+                            <span class="text-gray-300">Progress evaluation and technical depth</span>
+                        </div>
+                        <div class="flex items-center bg-secondary/30 rounded-lg p-3">
+                            <i class="fas fa-clock text-accent mr-3"></i>
+                            <span class="font-semibold text-accentlight mr-3">7:00 AM (Day 2)</span>
+                            <span class="text-gray-300">Final demonstration and documentation</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 leading-relaxed">
+                        Each round sharpened our design thinking, documentation, and optimization strategy.
+                    </p>
+                    
+                    <!-- Hackathon Work Image -->
+                    <div class="bg-secondary/50 rounded-lg overflow-hidden border border-accent/30 my-6">
+                        <img src="images/odoo3.jpg" alt="Hackathon Work" class="w-full h-80 object-cover">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-300 italic">📸 48 hours of caffeine, code, and collaboration</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results & Recognition -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-award mr-3"></i>Results & Recognition
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        As the finale concluded, all participants gathered in the NMIT auditorium. After the Top 6 presentations and jury deliberations, the winners were announced — and though we didn't reach the podium, the Odoo jury honored the <strong class="text-accentlight">Top 15 teams</strong> for outstanding performance.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Through our faculty coordinators, we were thrilled to learn that <strong class="text-accentlight">Team Código Maestro</strong> secured <strong class="text-yellow-400">10th Rank All India 🎖️</strong> — a proud achievement out of 3,800+ teams and 15,000+ developers.
+                    </p>
+                    
+                    <!-- Achievement Highlight -->
+                    <div class="bg-gradient-to-r from-yellow-400/10 to-yellow-600/10 rounded-xl p-6 border border-yellow-400/30 mb-6">
+                        <div class="text-center">
+                            <i class="fas fa-trophy text-4xl text-yellow-400 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-2">🏆 Top 10 All India</h3>
+                            <p class="text-lg text-gray-300">Representing Bennett University on one of India's largest hackathon platforms</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 leading-relaxed">
+                        It was a defining moment — <strong class="text-accentlight">Top 10 nationwide</strong>, representing Bennett University on one of the largest hackathon platforms in India.
+                    </p>
+                    
+                    <!-- Recognition Image -->
+                    <div class="bg-secondary/50 rounded-lg overflow-hidden border border-accent/30 my-6">
+                        <img src="images/odoo4.jpg" alt="Recognition Achievement" class="w-full h-80 object-cover">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-300 italic">📸 Ranked 10th All India — a proud milestone for Team Código Maestro</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Learnings -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-lightbulb mr-3"></i>Key Learnings
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        The experience gave us lifelong lessons:
+                    </p>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">🧩 Database Security & Scalability</h3>
+                            <p class="text-gray-300">Writing robust, production-grade schemas that can handle real-world demands</p>
+                        </div>
+                        
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">🤝 Collaborative Engineering</h3>
+                            <p class="text-gray-300">Aligning code, content, and design under extreme time pressure</p>
+                        </div>
+                        
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">⚙️ Performance Optimization</h3>
+                            <p class="text-gray-300">Delivering speed and efficiency without compromising functionality</p>
+                        </div>
+                        
+                        <div class="bg-secondary/30 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-accentlight mb-2">🎯 Strategic Execution</h3>
+                            <p class="text-gray-300">Focusing on clarity and impact, not unnecessary complexity</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        The Odoo jury appreciated our <strong class="text-accentlight">modular architecture</strong>, <strong class="text-accentlight">structured workflow</strong>, and <strong class="text-accentlight">clarity of presentation</strong>.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Additionally, <strong class="text-accentlight">Shashwat Ranjan</strong>, our team lead, was invited by NMIT for a video interview to share insights — a gesture that recognized our contribution among national finalists.
+                    </p>
+                </div>
+
+                <!-- Team Section -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-users mr-3"></i>Team Código Maestro
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Our incredible team that made this achievement possible:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-secondary/30 rounded-lg p-4 text-center">
+                            <i class="fas fa-crown text-accent text-2xl mb-2"></i>
+                            <h3 class="font-semibold text-accentlight">Shashwat Ranjan</h3>
+                            <p class="text-sm text-gray-300">Team Lead</p>
+                        </div>
+                        <div class="bg-secondary/30 rounded-lg p-4 text-center">
+                            <i class="fas fa-user text-accent text-2xl mb-2"></i>
+                            <h3 class="font-semibold text-accentlight">Sabhya Rajvanshi</h3>
+                            <p class="text-sm text-gray-300">Co-Lead</p>
+                        </div>
+                        <div class="bg-secondary/30 rounded-lg p-4 text-center">
+                            <i class="fas fa-user text-accent text-2xl mb-2"></i>
+                            <h3 class="font-semibold text-accentlight">Swasti Shukla</h3>
+                            <p class="text-sm text-gray-300">Design Lead</p>
+                        </div>
+                        <div class="bg-secondary/30 rounded-lg p-4 text-center">
+                            <i class="fas fa-user text-accent text-2xl mb-2"></i>
+                            <h3 class="font-semibold text-accentlight">Divyansh Srivastava</h3>
+                            <p class="text-sm text-gray-300">Team Member</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acknowledgments -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-heart mr-3"></i>Acknowledgments
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        We express heartfelt gratitude to <strong class="text-accentlight">Bennett University</strong> for its unwavering support.
+                    </p>
+                    
+                    <div class="bg-secondary/30 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-accentlight mb-4">Special Thanks to:</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-accent mr-3 mt-1"></i>
+                                <span><strong class="text-accentlight">Prof. (Dr.) Abhay Bansal, Dean</strong> – for continuous motivation and financial assistance</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-accent mr-3 mt-1"></i>
+                                <span><strong class="text-accentlight">Priyanka Ma'am</strong> – for coordination and guidance throughout</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-accent mr-3 mt-1"></i>
+                                <span><strong class="text-accentlight">PLACOM Team</strong> – for providing this incredible opportunity</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Conclusion -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-accent mb-4 flex items-center">
+                        <i class="fas fa-flag-checkered mr-3"></i>Conclusion
+                    </h2>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        The <strong class="text-accentlight">Odoo x NMIT Hackathon 2025</strong> was more than a competition — it was an experience that refined our technical depth, communication, and collaboration skills.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Securing <strong class="text-yellow-400">Top 10 All India</strong> among <strong>15,000+ developers</strong> is a milestone we'll always cherish — a symbol of persistence, teamwork, and creative excellence.
+                    </p>
+                    
+                    <div class="bg-gradient-to-r from-accent/20 to-accentlight/20 rounded-lg p-6 border-l-4 border-accent">
+                        <p class="text-lg italic text-center text-accentlight font-medium">
+                            "Every hackathon ends, but the hunger to innovate never does."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center pt-8 border-t border-accent/30">
+                    <a href="../index.html" class="inline-flex items-center px-6 py-3 bg-accent hover:bg-accent/80 rounded-lg transition-colors">
+                        <i class="fas fa-home mr-2"></i>
+                        Return to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+    <script src="../components.js"></script>
+</body>
+</html>

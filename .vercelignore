@@ -1,0 +1,8 @@
+# Hostinger placeholder — Vercel does not run PHP and index.html is the real entry point
+default.php
+
+# Old backup of the homepage, not linked anywhere
+index_backup_original.html
+
+# OS / editor cruft
+.DS_Store
